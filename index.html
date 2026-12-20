@@ -19,8 +19,8 @@
      🎨 DESIGN SYSTEM — TOKENS CENTRAIS
      ================================================================ */
   :root {
-    --fonte-base: 18px;          /* ↑ Aumentado de 17px → 18px */
-    --fonte-corpo: 1.08rem;      /* ↑ Aumentado de 1.02rem → 1.08rem */
+    --fonte-base: 18px;
+    --fonte-corpo: 1.08rem;
 
     --brand-50:  #eff6ff;
     --brand-100: #dbeafe;
@@ -160,7 +160,7 @@
     position: relative;
     overflow: hidden;
     border-radius: var(--radius-xl);
-    padding: 1.5rem 1.35rem 1.35rem;
+    padding: 1.35rem 1.25rem 1.2rem;
     color: #fff;
     isolation: isolate;
     box-shadow: 0 12px 24px -10px rgba(15,23,42,.35);
@@ -182,17 +182,17 @@
     pointer-events: none;
   }
   .kpi-card .kpi-icone {
-    width: 46px; height: 46px;
+    width: 44px; height: 44px;
     border-radius: 12px;
     background: rgba(255,255,255,.22);
     backdrop-filter: blur(8px);
     display: grid; place-items: center;
-    font-size: 19px;
-    margin-bottom: .85rem;
+    font-size: 18px;
+    margin-bottom: .7rem;
     border: 1px solid rgba(255,255,255,.15);
   }
   .kpi-card .kpi-valor {
-    font-size: 2.5rem;
+    font-size: 2.4rem;
     font-weight: 900;
     line-height: 1;
     letter-spacing: -.03em;
@@ -205,37 +205,25 @@
     margin-left: 2px;
   }
   .kpi-card .kpi-label {
-    font-size: .72rem;
+    font-size: .7rem;
     text-transform: uppercase;
     letter-spacing: .1em;
     font-weight: 800;
     opacity: .92;
-    margin-bottom: .35rem;
+    margin-bottom: .3rem;
   }
   .kpi-card .kpi-contexto {
-    font-size: .85rem;
+    font-size: .82rem;
     opacity: .92;
-    margin-top: .55rem;
-    line-height: 1.4;
-  }
-  .kpi-card .kpi-tag {
-    display: inline-block;
-    font-size: .7rem;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 999px;
-    margin-top: .65rem;
-    background: rgba(255,255,255,.25);
-    backdrop-filter: blur(4px);
-    text-transform: uppercase;
-    letter-spacing: .06em;
+    margin-top: .45rem;
+    line-height: 1.35;
   }
   .kpi-bg-1 { background: linear-gradient(135deg,#1d4ed8 0%,#3b82f6 60%,#60a5fa 100%); }
   .kpi-bg-2 { background: linear-gradient(135deg,#047857 0%,#10b981 60%,#34d399 100%); }
   .kpi-bg-3 { background: linear-gradient(135deg,#6d28d9 0%,#8b5cf6 60%,#a78bfa 100%); }
   .kpi-bg-4 { background: linear-gradient(135deg,#b45309 0%,#f59e0b 60%,#fbbf24 100%); }
 
-  /* ===== Figure Cards ===== */
+  /* ===== Figure Cards — ✨ espaçamentos reduzidos ===== */
   .figure-card {
     background:#fff;
     border: 1px solid rgba(148,163,184,.16);
@@ -250,39 +238,39 @@
     border-color: rgba(59,130,246,.22);
   }
   .figure-header {
-    padding: 1.2rem 1.4rem .8rem;
+    padding: 1rem 1.2rem .65rem;
     display: flex; justify-content: space-between;
-    gap: 1rem; align-items: flex-start;
+    gap: .85rem; align-items: flex-start;
     border-bottom: 1px solid rgba(148,163,184,.12);
   }
   .figure-numero {
     display: inline-block;
-    font-size: .7rem;
+    font-size: .68rem;
     font-weight: 800;
     color: #1d4ed8;
     background: #dbeafe;
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: 6px;
     letter-spacing: .08em;
     text-transform: uppercase;
   }
   .dark .figure-numero { background: #1e3a8a; color: #93c5fd; }
   .figure-titulo {
-    font-size: 1.08rem;
+    font-size: 1.02rem;
     font-weight: 700;
     color: var(--ink-900);
-    margin: .4rem 0 .2rem;
+    margin: .35rem 0 .15rem;
   }
   .dark .figure-titulo { color: #f1f5f9; }
   .figure-caption {
-    font-size: .85rem;
+    font-size: .82rem;
     color: var(--ink-500);
-    line-height: 1.45;
+    line-height: 1.4;
   }
   .dark .figure-caption { color: var(--ink-400); }
-  .figure-acoes { display: flex; gap: .4rem; flex-shrink: 0; }
+  .figure-acoes { display: flex; gap: .35rem; flex-shrink: 0; }
   .btn-acao {
-    width: 36px; height: 36px;
+    width: 34px; height: 34px;
     border-radius: 9px;
     border: 1px solid rgba(148,163,184,.32);
     background: transparent;
@@ -290,7 +278,7 @@
     display: grid; place-items: center;
     cursor: pointer;
     transition: all .18s ease;
-    font-size: .85rem;
+    font-size: .8rem;
   }
   .btn-acao:hover {
     background: var(--brand-600);
@@ -300,12 +288,12 @@
     box-shadow: 0 4px 10px -2px rgba(37,99,235,.4);
   }
   .dark .btn-acao { color: #cbd5e1; border-color: rgba(148,163,184,.28); }
-  .figure-body { padding: 1.15rem 1.4rem 1.35rem; }
+  .figure-body { padding: .85rem 1.2rem 1rem; }
   .figure-source {
-    padding: .8rem 1.4rem;
+    padding: .6rem 1.2rem;
     background: var(--ink-100);
     border-top: 1px solid rgba(148,163,184,.12);
-    font-size: .76rem;
+    font-size: .74rem;
     color: var(--ink-500);
     font-style: italic;
   }
@@ -394,7 +382,7 @@
     background: #fff;
     color: var(--brand-700);
     font-weight: 800;
-    font-size: 1.08rem;
+    font-size: 1.05rem;
     box-shadow: 0 16px 40px -12px rgba(0,0,0,.45);
     transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s;
     border: none;
@@ -440,9 +428,11 @@
     background: currentColor; opacity: .9;
   }
 
-  /* ===== Reading table ===== */
-  .reading-table th, .reading-table td { vertical-align: top !important; }
+  /* ===== Reading & Method tables ===== */
+  .reading-table th, .reading-table td,
+  .method-table th, .method-table td { vertical-align: top !important; }
   .reading-table a { word-break: break-word; }
+  .method-table td:first-child { min-width: 150px; }
 </style>
 </head>
 
@@ -455,22 +445,22 @@
   <div class="grid grid-cols-1 lg:grid-cols-2 lg:h-screen">
 
     <!-- ============ COLUNA ESQUERDA: PREVIEW ============ -->
-    <div class="bg-slate-50 dark:bg-slate-950 p-6 md:p-8 lg:p-12 flex items-center justify-center lg:overflow-hidden fade-up">
+    <div class="bg-slate-50 dark:bg-slate-950 p-6 md:p-8 lg:p-10 flex items-center justify-center lg:overflow-hidden fade-up">
       <div class="max-w-lg w-full">
         <div class="inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 px-3.5 py-1.5 rounded-full text-xs font-bold mb-5 tracking-wide uppercase">
           <i class="fa-solid fa-brain text-xs" aria-hidden="true"></i>
           <span>Resultados Estatísticos do Mestrado (2026)</span>
         </div>
 
-        <h1 class="text-3xl md:text-4xl lg:text-[2.65rem] font-black text-slate-900 dark:text-white leading-[1.08] mb-4 tracking-tight">
+        <h1 class="text-3xl md:text-4xl lg:text-[2.5rem] font-black text-slate-900 dark:text-white leading-[1.1] mb-4 tracking-tight">
           Inteligência Artificial Generativa no <span class="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">ensino de Álgebra</span>
         </h1>
-        <p class="text-base md:text-lg text-slate-600 dark:text-slate-300 mb-7 leading-relaxed">
+        <p class="text-base md:text-lg text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
           Pesquisa de mestrado com professores do 9º ano em <strong class="text-slate-900 dark:text-white">Maracanaú/CE</strong> — ciclo 2025/2026.
         </p>
 
         <!-- Mini-KPIs compactos -->
-        <div class="grid grid-cols-4 gap-2.5 mb-6">
+        <div class="grid grid-cols-4 gap-2.5 mb-5">
           <div class="bg-white dark:bg-slate-900 rounded-xl p-3 text-center border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
             <div class="text-xl md:text-2xl font-black text-blue-600 dark:text-blue-400 leading-none tracking-tight">20</div>
             <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1.5 leading-tight font-semibold uppercase tracking-wider">Docentes</div>
@@ -500,23 +490,21 @@
     </div>
 
     <!-- ============ COLUNA DIREITA: CTA ============ -->
-    <div class="hero-mesh p-6 md:p-8 lg:p-12 flex items-center justify-center relative overflow-hidden fade-up" style="animation-delay:.15s">
+    <div class="hero-mesh p-6 md:p-8 lg:p-10 flex items-center justify-center relative overflow-hidden fade-up" style="animation-delay:.15s">
       <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -translate-y-1/3 translate-x-1/3 pointer-events-none blur-3xl"></div>
       <div class="absolute bottom-0 left-0 w-80 h-80 bg-white/10 rounded-full translate-y-1/3 -translate-x-1/3 pointer-events-none blur-3xl"></div>
       <div class="absolute top-1/2 left-1/2 w-96 h-96 bg-violet-400/20 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none blur-3xl"></div>
 
-      <div class="relative max-w-sm text-white text-center">
-        <div class="inline-flex items-center justify-center rounded-2xl bg-white/15 backdrop-blur-md mb-6 ring-1 ring-white/25" style="width:72px;height:72px;">
+      <div class="relative max-w-md text-white text-center">
+        <div class="inline-flex items-center justify-center rounded-2xl bg-white/15 backdrop-blur-md mb-5 ring-1 ring-white/25" style="width:68px;height:68px;">
           <i class="fa-solid fa-chart-line text-3xl" aria-hidden="true"></i>
         </div>
 
-        <h3 class="text-2xl md:text-[1.7rem] font-black mb-3 leading-tight tracking-tight">
-          PRÁTICAS PEDAGÓGICAS NO ENSINO DE ÁLGEBRA NO 9º ANO: UMA 
-ANÁLISE DOS DESAFIOS DOCENTES FRENTE AOS POTENCIAIS DA 
-INTELIGÊNCIA ARTIFICIAL GENERATIVA  
+        <h3 class="text-lg md:text-xl font-black mb-2 leading-snug tracking-tight">
+          PRÁTICAS PEDAGÓGICAS NO ENSINO DE ÁLGEBRA NO 9º ANO: UMA ANÁLISE DOS DESAFIOS DOCENTES FRENTE AOS POTENCIAIS DA INTELIGÊNCIA ARTIFICIAL GENERATIVA
         </h3>
-        <p class="text-blue-100 text-base md:text-lg mb-7 leading-relaxed">
-         (Lima, 2026)
+        <p class="text-blue-100 text-sm mb-6 leading-relaxed italic">
+          (Lima, 2026)
         </p>
 
         <button onclick="entrarDashboard()" class="btn-hero" aria-label="Entrar no dashboard completo">
@@ -524,9 +512,9 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
           <span>Acessar Dashboard</span>
         </button>
 
-        <p class="text-xs text-blue-100 mt-6 opacity-90 leading-relaxed">
+        <p class="text-xs text-blue-100 mt-5 opacity-90 leading-relaxed">
           <i class="fa-solid fa-universal-access me-1.5" aria-hidden="true"></i>
-          Acessível: Libras · Alto contraste · Leitura em voz alta 
+          Acessível: Libras · Alto contraste · Leitura em voz alta
         </p>
       </div>
     </div>
@@ -570,21 +558,19 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
         <button class="nav-link flex items-center space-x-3 w-full py-3 px-3.5 font-semibold text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all" data-bs-toggle="pill" data-bs-target="#conclusions" type="button" role="tab" aria-controls="conclusions">
           <i class="fa-solid fa-graduation-cap w-5 text-center text-cyan-400" aria-hidden="true"></i><span class="nav-text truncate">Conclusões & Método</span>
         </button>
-        <!-- ✨ NOVO: Leitura -->
         <button class="nav-link flex items-center space-x-3 w-full py-3 px-3.5 font-semibold text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all" data-bs-toggle="pill" data-bs-target="#reading" type="button" role="tab" aria-controls="reading">
           <i class="fa-solid fa-book-open-reader w-5 text-center text-rose-400" aria-hidden="true"></i><span class="nav-text truncate">Leitura</span>
         </button>
       </div>
     </div>
     <div class="pt-6 border-t border-slate-700/60 px-2 sidebar-footer-text text-xs text-slate-400">
-      <p class="font-bold text-slate-200 tracking-tight">Mestrado Acadêmico em Emsino de Ciências e Matemática</p>
-      <p class="mt-1 text-[11px] leading-relaxed">IFCE - Fortaleza/CE</p>
-      <p class="mt-2 flex items-center gap-1.5 text-[10px] text-emerald-400"><span class="pulse-dot"></span></p>
+      <p class="font-bold text-slate-200 tracking-tight leading-snug">Mestrado Acadêmico em Ensino de Ciências e Matemática</p>
+      <p class="mt-1 text-[11px] leading-relaxed">IFCE — Fortaleza/CE</p>
     </div>
   </nav>
 
   <main id="conteudoPrincipal" class="flex-1 flex flex-col min-h-screen overflow-y-auto max-h-screen">
-    <header class="sticky top-0 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl px-4 md:px-6 py-3 border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+    <header class="sticky top-0 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl px-4 md:px-5 py-2.5 border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
       <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
         <div class="flex items-center gap-3">
           <button onclick="voltarLanding()" class="toolbar-btn" title="Voltar à capa" aria-label="Voltar à tela inicial">
@@ -611,18 +597,19 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
       </div>
     </header>
 
-    <div class="flex-1 p-4 md:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
+    <!-- ✨ Container principal com padding reduzido -->
+    <div class="flex-1 p-3 md:p-5 lg:p-6 max-w-7xl w-full mx-auto">
       <div class="tab-content" id="dashboardContent">
 
         <!-- TAB 1 -->
         <div class="tab-pane fade show active" id="overview" role="tabpanel">
-          <section class="card-custom p-5 md:p-6 mb-6 border-l-4 border-l-blue-600 bg-gradient-to-br from-white to-blue-50/40 dark:from-slate-900 dark:to-blue-950/20">
-            <div class="flex items-start gap-4">
-              <div class="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 shrink-0 ring-1 ring-blue-200/50 dark:ring-blue-800/50">
+          <section class="card-custom p-4 md:p-5 mb-4 border-l-4 border-l-blue-600 bg-gradient-to-br from-white to-blue-50/40 dark:from-slate-900 dark:to-blue-950/20">
+            <div class="flex items-start gap-3">
+              <div class="p-2 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 shrink-0 ring-1 ring-blue-200/50 dark:ring-blue-800/50">
                 <i class="fa-solid fa-lightbulb text-lg" aria-hidden="true"></i>
               </div>
               <div>
-                <h3 class="font-black text-slate-900 dark:text-white mb-1.5 tracking-tight">Resumo em 30 segundos</h3>
+                <h3 class="font-black text-slate-900 dark:text-white mb-1 tracking-tight">Resumo em 30 segundos</h3>
                 <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
                   <strong class="text-slate-900 dark:text-white">20 professores</strong> do 9º ano de Maracanaú participaram. <strong class="text-slate-900 dark:text-white">Todos (100%)</strong> usam IAG no dia a dia, mas <strong class="text-amber-600 dark:text-amber-400">75% nunca receberam formação sobre IAG</strong>. Enxergam a IAG como <strong class="text-blue-700 dark:text-blue-400">"copiloto pedagógico"</strong> — nunca substituta — e pedem capacitação em <em>letramento em IA</em>.
                 </p>
@@ -630,16 +617,16 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
             </div>
           </section>
 
-          <section class="mb-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div class="kpi-card kpi-bg-1"><div class="kpi-icone"><i class="fa-solid fa-users" aria-hidden="true"></i></div><div class="kpi-label">Amostra</div><div class="kpi-valor">20 <span class="kpi-sufixo">/ 38</span></div><div class="kpi-contexto">Professores do 9º ano (52,6%)</div><span class="kpi-tag"></span></div>
-              <div class="kpi-card kpi-bg-2"><div class="kpi-icone"><i class="fa-solid fa-robot" aria-hidden="true"></i></div><div class="kpi-label">Uso de IAG</div><div class="kpi-valor">100<span class="kpi-sufixo">%</span></div><div class="kpi-contexto">Adoção na prática profissional</div><span class="kpi-tag"></span></div>
-              <div class="kpi-card kpi-bg-3"><div class="kpi-icone"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div><div class="kpi-label">Qualificação</div><div class="kpi-valor">85<span class="kpi-sufixo">%</span></div><div class="kpi-contexto">Especialização lato sensu</div><span class="kpi-tag"></span></div>
-              <div class="kpi-card kpi-bg-4"><div class="kpi-icone"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div><div class="kpi-label">Lacuna</div><div class="kpi-valor">75<span class="kpi-sufixo">%</span></div><div class="kpi-contexto">Sem formação em IAG/TD</div><span class="kpi-tag"></span></div>
+          <section class="mb-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div class="kpi-card kpi-bg-1"><div class="kpi-icone"><i class="fa-solid fa-users" aria-hidden="true"></i></div><div class="kpi-label">Amostra</div><div class="kpi-valor">20 <span class="kpi-sufixo">/ 38</span></div><div class="kpi-contexto">Professores do 9º ano (52,6%)</div></div>
+              <div class="kpi-card kpi-bg-2"><div class="kpi-icone"><i class="fa-solid fa-robot" aria-hidden="true"></i></div><div class="kpi-label">Uso de IAG</div><div class="kpi-valor">100<span class="kpi-sufixo">%</span></div><div class="kpi-contexto">Adoção na prática profissional</div></div>
+              <div class="kpi-card kpi-bg-3"><div class="kpi-icone"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div><div class="kpi-label">Qualificação</div><div class="kpi-valor">85<span class="kpi-sufixo">%</span></div><div class="kpi-contexto">Especialização lato sensu</div></div>
+              <div class="kpi-card kpi-bg-4"><div class="kpi-icone"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div><div class="kpi-label">Lacuna</div><div class="kpi-valor">75<span class="kpi-sufixo">%</span></div><div class="kpi-contexto">Sem formação em IAG/TD</div></div>
             </div>
           </section>
 
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <figure class="figure-card">
               <div class="figure-header">
                 <div><span class="figure-numero">Figura 1</span><h4 class="figure-titulo">Distribuição da amostra</h4><p class="figure-caption">Composição dos 20 respondentes por gênero e vínculo (escala 100%).</p></div>
@@ -667,24 +654,24 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
 
         <!-- TAB 2 -->
         <div class="tab-pane fade" id="infrastructure" role="tabpanel">
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
-            <article class="card-custom p-5">
-              <div class="flex items-center gap-3 mb-5"><div class="p-2.5 bg-sky-50 dark:bg-sky-950 text-sky-600 rounded-xl ring-1 ring-sky-100 dark:ring-sky-900"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div><div><h4 class="font-bold text-base tracking-tight">Internet</h4><span class="text-xs text-slate-400 font-medium">Fixa & móvel</span></div></div>
-              <div class="space-y-3.5">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
+            <article class="card-custom p-4">
+              <div class="flex items-center gap-3 mb-4"><div class="p-2 bg-sky-50 dark:bg-sky-950 text-sky-600 rounded-xl ring-1 ring-sky-100 dark:ring-sky-900"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div><div><h4 class="font-bold text-base tracking-tight">Internet</h4><span class="text-xs text-slate-400 font-medium">Fixa & móvel</span></div></div>
+              <div class="space-y-3">
                 <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Banda larga/móvel</span><strong class="text-sky-600 dark:text-sky-400 tabular-nums">70%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-sky-400 to-sky-600 h-2.5 rounded-full transition-all duration-700" style="width:70%"></div></div></div>
                 <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Uso simultâneo</span><strong class="text-sky-600 dark:text-sky-400 tabular-nums">50%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-sky-400 to-sky-600 h-2.5 rounded-full transition-all duration-700" style="width:50%"></div></div></div>
               </div>
             </article>
-            <article class="card-custom p-5">
-              <div class="flex items-center gap-3 mb-5"><div class="p-2.5 bg-violet-50 dark:bg-violet-950 text-violet-600 rounded-xl ring-1 ring-violet-100 dark:ring-violet-900"><i class="fa-solid fa-robot" aria-hidden="true"></i></div><div><h4 class="font-bold text-base tracking-tight">Uso de IAG</h4><span class="text-xs text-slate-400 font-medium">Adoção</span></div></div>
-              <div class="space-y-3.5">
+            <article class="card-custom p-4">
+              <div class="flex items-center gap-3 mb-4"><div class="p-2 bg-violet-50 dark:bg-violet-950 text-violet-600 rounded-xl ring-1 ring-violet-100 dark:ring-violet-900"><i class="fa-solid fa-robot" aria-hidden="true"></i></div><div><h4 class="font-bold text-base tracking-tight">Uso de IAG</h4><span class="text-xs text-slate-400 font-medium">Adoção</span></div></div>
+              <div class="space-y-3">
                 <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Já utilizam</span><strong class="text-violet-600 dark:text-violet-400 tabular-nums">100%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-violet-400 to-violet-600 h-2.5 rounded-full transition-all duration-700" style="width:100%"></div></div></div>
                 <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Sem formação</span><strong class="text-amber-600 dark:text-amber-400 tabular-nums">75%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-amber-400 to-amber-600 h-2.5 rounded-full transition-all duration-700" style="width:75%"></div></div></div>
               </div>
             </article>
-            <article class="card-custom p-5">
-              <div class="flex items-center gap-3 mb-5"><div class="p-2.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-600 rounded-xl ring-1 ring-emerald-100 dark:ring-emerald-900"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div><div><h4 class="font-bold text-base tracking-tight">Equipamentos</h4><span class="text-xs text-slate-400 font-medium">Devices</span></div></div>
-              <div class="space-y-3.5">
+            <article class="card-custom p-4">
+              <div class="flex items-center gap-3 mb-4"><div class="p-2 bg-emerald-50 dark:bg-emerald-950 text-emerald-600 rounded-xl ring-1 ring-emerald-100 dark:ring-emerald-900"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div><div><h4 class="font-bold text-base tracking-tight">Equipamentos</h4><span class="text-xs text-slate-400 font-medium">Devices</span></div></div>
+              <div class="space-y-3">
                 <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Disponibilidade direta</span><strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">15%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-emerald-400 to-emerald-600 h-2.5 rounded-full transition-all duration-700" style="width:15%"></div></div></div>
                 <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Escolas com PCs</span><strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">39%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-emerald-400 to-emerald-600 h-2.5 rounded-full transition-all duration-700" style="width:39%"></div></div></div>
               </div>
@@ -705,7 +692,7 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
 
         <!-- TAB 3 -->
         <div class="tab-pane fade" id="likert" role="tabpanel">
-          <div class="mb-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+          <div class="mb-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
             <div><h3 class="text-xl font-black tracking-tight">Eixos Analíticos (Likert)</h3><p class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">8 dimensões das percepções docentes.</p></div>
             <div class="flex gap-2">
               <button onclick="filterAxes('all')" class="filtro-btn ativo" data-filtro="all">Todos</button>
@@ -714,7 +701,7 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
             </div>
           </div>
 
-          <figure class="figure-card mb-6">
+          <figure class="figure-card mb-4">
             <div class="figure-header">
               <div><span class="figure-numero">Figura 4</span><h4 class="figure-titulo">Panorama comparativo dos 8 eixos</h4><p class="figure-caption">Alta concordância vs. requer atenção.</p></div>
               <div class="figure-acoes">
@@ -726,47 +713,47 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
             <footer class="figure-source">Fonte: Dados da pesquisa (2026). Escala Likert de 5 pontos.</footer>
           </figure>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="axesContainer">
-            <article class="card-custom p-5 border-l-4 border-l-blue-500 axis-card text-blue-600" data-category="positive">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="axesContainer">
+            <article class="card-custom p-4 border-l-4 border-l-blue-500 axis-card text-blue-600" data-category="positive">
               <div class="flex justify-between items-start mb-2"><span class="bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 1</span><span class="text-sm font-black text-blue-600 tabular-nums">85% formação</span></div>
               <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Autoeficácia Tecnológica</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">65% familiaridade com TD; 70% preparados em Álgebra.</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-2.5 leading-relaxed">65% familiaridade com TD; 70% preparados em Álgebra.</p>
               <button class="text-sm font-bold text-blue-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal1"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
             </article>
-            <article class="card-custom p-5 border-l-4 border-l-indigo-500 axis-card text-indigo-600" data-category="positive">
+            <article class="card-custom p-4 border-l-4 border-l-indigo-500 axis-card text-indigo-600" data-category="positive">
               <div class="flex justify-between items-start mb-2"><span class="bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 2</span><span class="text-sm font-black text-indigo-600 tabular-nums">100% reconhec.</span></div>
               <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Concepções Pedagógicas</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">100% reconhecem TD na aprendizagem; 55% insegurança.</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-2.5 leading-relaxed">100% reconhecem TD na aprendizagem; 55% insegurança.</p>
               <button class="text-sm font-bold text-indigo-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal2"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
             </article>
-            <article class="card-custom p-5 border-l-4 border-l-purple-500 axis-card text-purple-600" data-category="general">
+            <article class="card-custom p-4 border-l-4 border-l-purple-500 axis-card text-purple-600" data-category="general">
               <div class="flex justify-between items-start mb-2"><span class="bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 3</span><span class="text-sm font-black text-purple-600 tabular-nums">65% básico</span></div>
               <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Familiaridade com IAG</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">45% não sabem explicar modelos; 80% demandam tempo.</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-2.5 leading-relaxed">45% não sabem explicar modelos; 80% demandam tempo.</p>
               <button class="text-sm font-bold text-purple-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-purple-50 dark:hover:bg-purple-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal3"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
             </article>
-            <article class="card-custom p-5 border-l-4 border-l-emerald-500 axis-card text-emerald-600" data-category="positive">
+            <article class="card-custom p-4 border-l-4 border-l-emerald-500 axis-card text-emerald-600" data-category="positive">
               <div class="flex justify-between items-start mb-2"><span class="bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 4</span><span class="text-sm font-black text-emerald-600 tabular-nums">95% planejamento</span></div>
               <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Potencialidades em Álgebra</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">95% planejamento; 85% personalização; 90% materiais.</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-2.5 leading-relaxed">95% planejamento; 85% personalização; 90% materiais.</p>
               <button class="text-sm font-bold text-emerald-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal4"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
             </article>
-            <article class="card-custom p-5 border-l-4 border-l-amber-500 axis-card text-amber-600" data-category="general">
+            <article class="card-custom p-4 border-l-4 border-l-amber-500 axis-card text-amber-600" data-category="general">
               <div class="flex justify-between items-start mb-2"><span class="bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 5</span><span class="text-sm font-black text-amber-600 tabular-nums">85% riscos</span></div>
               <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Limites e Riscos</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">85% conscientes; 45% avaliam mal respostas da IAG.</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-2.5 leading-relaxed">85% conscientes; 45% avaliam mal respostas da IAG.</p>
               <button class="text-sm font-bold text-amber-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal5"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
             </article>
-            <article class="card-custom p-5 border-l-4 border-l-teal-500 axis-card text-teal-600" data-category="positive">
+            <article class="card-custom p-4 border-l-4 border-l-teal-500 axis-card text-teal-600" data-category="positive">
               <div class="flex justify-between items-start mb-2"><span class="bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 6</span><span class="text-sm font-black text-teal-600 tabular-nums">85% sem substituição</span></div>
               <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Ética e Autonomia</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">85% não veem substituição; 95% preocupados com literacia.</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-2.5 leading-relaxed">85% não veem substituição; 95% preocupados com literacia.</p>
               <button class="text-sm font-bold text-teal-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-teal-50 dark:hover:bg-teal-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal6"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
             </article>
-            <article class="card-custom p-5 border-l-4 border-l-cyan-500 axis-card text-cyan-600 md:col-span-2" data-category="positive">
+            <article class="card-custom p-4 border-l-4 border-l-cyan-500 axis-card text-cyan-600 md:col-span-2" data-category="positive">
               <div class="flex justify-between items-start mb-2"><span class="bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXOS 7 & 8</span><span class="text-sm font-black text-cyan-600 tabular-nums">100% interesse</span></div>
               <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Práticas e Síntese Atitudinal</h4>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">100% querem aprender a direcionar a IAG; atitude positiva em 95%.</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-2.5 leading-relaxed">100% querem aprender a direcionar a IAG; atitude positiva em 95%.</p>
               <button class="text-sm font-bold text-cyan-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal7"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
             </article>
           </div>
@@ -774,10 +761,10 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
 
         <!-- TAB 4 -->
         <div class="tab-pane fade" id="qualitative" role="tabpanel">
-          <section class="card-custom p-5 mb-6">
-            <h3 class="text-xl font-black mb-4 tracking-tight">Análise Qualitativa via software IRaMuTeQ</h3>
+          <section class="card-custom p-4 mb-4">
+            <h3 class="text-xl font-black mb-3 tracking-tight">Análise Qualitativa via software IRaMuTeQ</h3>
             <div class="table-responsive">
-              <table class="table align-middle text-base dark:table-dark">
+              <table class="table align-middle text-base dark:table-dark mb-0">
                 <thead class="bg-slate-50 dark:bg-slate-800"><tr><th class="text-xs font-black uppercase tracking-wider">Fundamentação Teórica</th><th class="text-xs font-black uppercase tracking-wider">Nota</th></tr></thead>
                 <tbody>
                   <tr><td class="text-sm text-slate-600 dark:text-slate-400">UNESCO (2025); Brasil (2026b); Kasneci et al. (2023); Santos, Limoni e Souza (2024); Silva Junior e Quartieri (2025)</td><td class="text-sm font-medium">IAG como <strong>assistente didático</strong>.</td></tr>
@@ -791,25 +778,25 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
 
         <!-- TAB 5 -->
         <div class="tab-pane fade" id="conclusions" role="tabpanel">
-          <section class="card-custom p-6 mb-6 bg-gradient-to-br from-blue-900 via-blue-800 to-violet-900 text-white border-none">
+          <section class="card-custom p-5 mb-4 bg-gradient-to-br from-blue-900 via-blue-800 to-violet-900 text-white border-none">
             <span class="bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider ring-1 ring-white/30">Produto Educacional 2026</span>
             <h3 class="text-xl md:text-2xl font-black mt-3 mb-2 tracking-tight">Síntese Geral</h3>
             <p class="text-slate-200 text-base leading-relaxed max-w-3xl">A IAG já integra a rotina docente em Maracanaú, mas de forma autodidata. Este dashboard é a devolutiva social e pedagógica aos participantes.</p>
           </section>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-            <section class="card-custom p-5 border-l-4 border-l-emerald-500">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <section class="card-custom p-4 border-l-4 border-l-emerald-500">
               <h4 class="font-black mb-3 text-base tracking-tight flex items-center"><i class="fa-solid fa-circle-check text-emerald-600 me-2" aria-hidden="true"></i>Conclusões</h4>
-              <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 <li class="flex gap-2"><span class="text-emerald-500 font-black">→</span> IAG presente na prática docente (100%).</li>
                 <li class="flex gap-2"><span class="text-emerald-500 font-black">→</span> Ampliação do repertório metodológico.</li>
                 <li class="flex gap-2"><span class="text-emerald-500 font-black">→</span> Mediação docente insubstituível.</li>
                 <li class="flex gap-2"><span class="text-emerald-500 font-black">→</span> Formação continuada é <em>sine qua non</em>.</li>
               </ul>
             </section>
-            <section class="card-custom p-5 border-l-4 border-l-amber-500">
+            <section class="card-custom p-4 border-l-4 border-l-amber-500">
               <h4 class="font-black mb-3 text-base tracking-tight flex items-center"><i class="fa-solid fa-lightbulb text-amber-500 me-2" aria-hidden="true"></i>Recomendações</h4>
-              <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 <li class="flex gap-2"><span class="text-amber-500 font-black">→</span> Capacitação em engenharia de prompts.</li>
                 <li class="flex gap-2"><span class="text-amber-500 font-black">→</span> Diretrizes éticas institucionais.</li>
                 <li class="flex gap-2"><span class="text-amber-500 font-black">→</span> Redes colaborativas entre docentes.</li>
@@ -818,21 +805,69 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
             </section>
           </div>
 
-          <section class="card-custom p-5">
-            <h4 class="font-black mb-3 text-base tracking-tight flex items-center"><i class="fa-solid fa-flask text-cyan-600 me-2" aria-hidden="true"></i>Metodologia</h4>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm text-slate-600 dark:text-slate-300">
-              <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700"><strong class="text-slate-900 dark:text-white block mb-1.5 tracking-tight">Amostra</strong>20 professores do 9º ano EF, por conveniência (universo 38).</div>
-              <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700"><strong class="text-slate-900 dark:text-white block mb-1.5 tracking-tight">Instrumento</strong>Questionário Likert + 2 entrevistas + diário de campo.</div>
-              <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700"><strong class="text-slate-900 dark:text-white block mb-1.5 tracking-tight"><div>
-  <strong>Análise</strong> Estatística descritiva + Análise lexical de Conteúdo via <a href="https://sourceforge.net/projects/iramuteq/" target="_blank" rel="noopener noreferrer">IRaMuTeQ</a>.
-</div>
+          <!-- ✨ METODOLOGIA REESTRUTURADA — Quadro-Síntese do arquivo compartilhado -->
+          <section class="card-custom p-4 md:p-5">
+            <h4 class="font-black mb-3 text-base tracking-tight flex items-center">
+              <i class="fa-solid fa-flask text-cyan-600 me-2" aria-hidden="true"></i>
+              Quadro-Síntese Metodológico
+            </h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">
+              Síntese enxuta e objetiva da metodologia da dissertação, destacando a tipologia, a aplicação prática e as referências teóricas que fundamentam o estudo.
+            </p>
+            <div class="table-responsive">
+              <table class="table align-middle text-sm dark:table-dark method-table mb-0" style="min-width: 820px;">
+                <thead class="bg-slate-50 dark:bg-slate-800">
+                  <tr>
+                    <th class="text-xs font-black uppercase tracking-wider" style="width:18%;">Tipologia / Dimensão</th>
+                    <th class="text-xs font-black uppercase tracking-wider" style="width:52%;">Conceito e Aplicação na Pesquisa</th>
+                    <th class="text-xs font-black uppercase tracking-wider" style="width:30%;">Referência Teórica</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong class="text-slate-900 dark:text-white">Natureza da Pesquisa</strong></td>
+                    <td><strong>Aplicada</strong>: voltada à produção de conhecimentos práticos sobre os desafios e potenciais do uso da IA Generativa (IAG) no ensino de Álgebra no 9º ano.</td>
+                    <td class="text-xs text-slate-600 dark:text-slate-400">Prodanov e Freitas (2013); Marconi e Lakatos (2003).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-slate-900 dark:text-white">Abordagem do Problema</strong></td>
+                    <td><strong>Métodos Mistos</strong>: articulação pragmática entre dados quantitativos (tendências e atitudes) e qualitativos (experiências e práticas docentes).</td>
+                    <td class="text-xs text-slate-600 dark:text-slate-400">Creswell (2014).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-slate-900 dark:text-white">Objetivos da Pesquisa</strong></td>
+                    <td><strong>Exploratória e Descritiva</strong>: proporciona familiaridade com o tema emergente da IAG e descreve as percepções, usos e limitações docentes sem manipular variáveis.</td>
+                    <td class="text-xs text-slate-600 dark:text-slate-400">Gil (2002).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-slate-900 dark:text-white">Procedimento Técnico</strong></td>
+                    <td><strong>Estudo de Caso Único Incorporado</strong> e <strong>Pesquisa de Campo</strong>: investigação do contexto real da rede municipal de Maracanaú/CE, englobando subunidades e etapa formativa (<em>workshop</em>).</td>
+                    <td class="text-xs text-slate-600 dark:text-slate-400">Yin (2015); Gil (2002); Marconi e Lakatos (2003).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-slate-900 dark:text-white">Instrumentos de Coleta</strong></td>
+                    <td><strong>Triangulação de Evidências</strong>: questionário misto <em>online</em> (escala Likert de 5 pontos), materiais do <em>workshop</em>, diário de campo e entrevistas semiestruturadas.</td>
+                    <td class="text-xs text-slate-600 dark:text-slate-400">Creswell (2014); Yin (2015).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-slate-900 dark:text-white">Análise Quantitativa</strong></td>
+                    <td><strong>Estatística Descritiva e Atitudinal</strong>: cálculo de frequências, distribuições percentuais e matrizes de concordância processados no <strong>Excel</strong> e no ambiente <strong>RStudio</strong>.</td>
+                    <td class="text-xs text-slate-600 dark:text-slate-400">Santos <em>et al.</em> (2025); Brasil (2026b).</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-slate-900 dark:text-white">Análise Qualitativa / Lexical</strong></td>
+                    <td><strong>Análise Textual Assistida por Computador</strong>: tratamento de <em>corpora</em> textuais via <strong>IRaMuTeQ</strong> por Análise de Similitude (coocorrência) e Classificação Hierárquica Descendente (CHD / Método de Reinert).</td>
+                    <td class="text-xs text-slate-600 dark:text-slate-400">Ratinaud (2009, 2014); Camargo e Justo (2013).</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </section>
         </div>
 
-        <!-- ✨ NOVO TAB: LEITURA -->
+        <!-- ✨ TAB LEITURA — atualizada: 3 trabalhos (Lima; Castro x3) -->
         <div class="tab-pane fade" id="reading" role="tabpanel">
-          <div class="mb-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+          <div class="mb-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
             <div>
               <h3 class="text-xl font-black tracking-tight">Leitura Recomendada</h3>
               <p class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">Trabalhos acadêmicos de referência para a pesquisa.</p>
@@ -853,7 +888,7 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
                   </tr>
                 </thead>
                 <tbody>
-                  <!-- 1. Lima & Castro, 2026 -->
+                  <!-- 1. Lima & Castro (2026) — Construção e Pré-Validação (MANTIDA) -->
                   <tr class="hover:bg-rose-50/60 dark:hover:bg-rose-950/20 transition-colors">
                     <td>
                       <p class="font-bold text-sm text-slate-900 dark:text-white leading-snug mb-1">CONSTRUÇÃO E PRÉ-VALIDAÇÃO PSICOMÉTRICA DE ITENS DE MATEMÁTICA COM INTELIGÊNCIA ARTIFICIAL</p>
@@ -869,35 +904,37 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
                       </p>
                     </td>
                   </tr>
-                  <!-- 2. UNESCO, 2025 -->
+
+                  <!-- 2. ✨ NOVA: Lima & Castro (2026) — Scratch -->
                   <tr class="hover:bg-rose-50/60 dark:hover:bg-rose-950/20 transition-colors border-t border-slate-100 dark:border-slate-800">
                     <td>
-                      <p class="font-bold text-sm text-slate-900 dark:text-white leading-snug mb-1">Guidance for generative AI in education and research</p>
-                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed italic">Orientações globais para uso responsável de IA na educação</p>
+                      <p class="font-bold text-sm text-slate-900 dark:text-white leading-snug mb-1">Contribuições pedagógicas do Scratch e da programação em blocos no ensino de álgebra</p>
+                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed italic">Uma revisão sistemática assistida por inteligência artificial</p>
                     </td>
                     <td>
-                      <span class="text-sm font-bold text-rose-700 dark:text-rose-400">UNESCO</span>
-                      <span class="text-xs text-slate-500 dark:text-slate-400 block mt-0.5">2025</span>
+                      <span class="text-sm font-bold text-rose-700 dark:text-rose-400">Lima; Castro</span>
+                      <span class="text-xs text-slate-500 dark:text-slate-400 block mt-0.5">2026</span>
                     </td>
                     <td>
                       <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                        UNESCO. <strong>Guidance for generative AI in education and research</strong>. Paris: UNESCO, 2025. Disponível em: <a href="https://unesdoc.unesco.org/" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-300 break-all font-semibold">https://unesdoc.unesco.org/</a>. Acesso em: 20 dez. 2026.
+                        LIMA, Fernando Eder Andrade de; CASTRO, Juscileide Braga de. Contribuições pedagógicas do Scratch e da programação em blocos no ensino de álgebra: uma revisão sistemática assistida por inteligência artificial. <strong>Boletim Cearense de Educação e História da Matemática</strong>, [S. l.], v. 13, n. 35, p. 1–21, 2026. DOI: 10.30938/510mpw09. Disponível em: <a href="https://revistas.uece.br/index.php/BOCEHM/article/view/17378" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-300 break-all font-semibold">https://revistas.uece.br/index.php/BOCEHM/article/view/17378</a>. Acesso em: 20 dez. 2026.
                       </p>
                     </td>
                   </tr>
-                  <!-- 3. Kasneci et al., 2023 -->
+
+                  <!-- 3. ✨ NOVA: Lima & Castro (2026) — Avaliação da Qualidade -->
                   <tr class="hover:bg-rose-50/60 dark:hover:bg-rose-950/20 transition-colors border-t border-slate-100 dark:border-slate-800">
                     <td>
-                      <p class="font-bold text-sm text-slate-900 dark:text-white leading-snug mb-1">ChatGPT for good? On opportunities and challenges of large language models for education</p>
-                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed italic">Oportunidades e desafios dos LLMs na educação</p>
+                      <p class="font-bold text-sm text-slate-900 dark:text-white leading-snug mb-1">Avaliação da Qualidade de Itens de Matemática Gerados por Inteligência Artificial Generativa</p>
+                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed italic">Um estudo com base na teoria clássica dos testes</p>
                     </td>
                     <td>
-                      <span class="text-sm font-bold text-rose-700 dark:text-rose-400">Kasneci et al.</span>
-                      <span class="text-xs text-slate-500 dark:text-slate-400 block mt-0.5">2023</span>
+                      <span class="text-sm font-bold text-rose-700 dark:text-rose-400">Lima; Castro</span>
+                      <span class="text-xs text-slate-500 dark:text-slate-400 block mt-0.5">2026</span>
                     </td>
                     <td>
                       <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
-                        KASNECI, E. et al. ChatGPT for good? On opportunities and challenges of large language models for education. <strong>Learning and Individual Differences</strong>, v. 103, p. 102274, 2023. Disponível em: <a href="https://doi.org/10.1016/j.lindif.2023.102274" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-300 break-all font-semibold">https://doi.org/10.1016/j.lindif.2023.102274</a>. Acesso em: 20 dez. 2026.
+                        LIMA, Fernando Eder Andrade de; CASTRO, Juscileide Braga de. Avaliação da Qualidade de Itens de Matemática Gerados por Inteligência Artificial Generativa: um estudo com base na teoria clássica dos testes. <strong>REVISTA INTERSABERES</strong>, [S. l.], v. 21, p. e26do302, 2026. Disponível em: <a href="https://www.revistasuninter.com/intersaberes/index.php/revista/article/view/2995" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-300 break-all font-semibold">https://www.revistasuninter.com/intersaberes/index.php/revista/article/view/2995</a>. Acesso em: 24 maio. 2026.
                       </p>
                     </td>
                   </tr>
@@ -910,32 +947,32 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
       </div>
     </div>
 
-    <!-- ✨ REFERÊNCIA DA DISSERTAÇÃO — melhorada com download -->
-<div class="px-4 md:px-6 pb-6 max-w-7xl mx-auto w-full no-print">
-  <div class="bg-gradient-to-br from-blue-50 via-white to-violet-50 dark:from-blue-950/50 dark:via-slate-900 dark:to-violet-950/50 border border-blue-200/60 dark:border-blue-900/40 p-5 md:p-6 rounded-2xl shadow-sm">
-    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-      <div class="flex gap-4 flex-1 min-w-0">
-        <div class="p-3 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shrink-0 shadow-md h-fit ring-1 ring-white/20">
-          <i class="fa-solid fa-book-bookmark text-lg" aria-hidden="true"></i>
-        </div>
-        <div class="flex-1 min-w-0">
-          <p class="text-xs font-black text-blue-700 dark:text-blue-400 uppercase tracking-wider mb-2">Referência da Dissertação</p>
-          <p class="text-sm md:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
-            LIMA, F. E. A. de. <span class="font-semibold text-slate-900 dark:text-white"><b>Práticas pedagógicas no ensino de álgebra no 9º ano:</b> uma análise dos desafios e potenciais da IAG.</span> 2026. 122 f. Dissertação (Mestrado em Ensino de Ciências e Matemática) — IFCE, Fortaleza, 2026. Orientadora: Profa. Dra. Juscileide Braga de Castro.
-          </p>
+    <!-- ✨ REFERÊNCIA DA DISSERTAÇÃO -->
+    <div class="px-3 md:px-5 lg:px-6 pb-4 max-w-7xl mx-auto w-full no-print">
+      <div class="bg-gradient-to-br from-blue-50 via-white to-violet-50 dark:from-blue-950/50 dark:via-slate-900 dark:to-violet-950/50 border border-blue-200/60 dark:border-blue-900/40 p-4 md:p-5 rounded-2xl shadow-sm">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+          <div class="flex gap-3 flex-1 min-w-0">
+            <div class="p-2.5 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shrink-0 shadow-md h-fit ring-1 ring-white/20">
+              <i class="fa-solid fa-book-bookmark text-lg" aria-hidden="true"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-black text-blue-700 dark:text-blue-400 uppercase tracking-wider mb-1.5">Referência da Dissertação</p>
+              <p class="text-sm md:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                LIMA, F. E. A. de. <span class="font-semibold text-slate-900 dark:text-white"><b>Práticas pedagógicas no ensino de álgebra no 9º ano:</b> uma análise dos desafios e potenciais da IAG.</span> 2026. 122 f. Dissertação (Mestrado em Ensino de Ciências e Matemática) — IFCE, Fortaleza, 2026. Orientadora: Profa. Dra. Juscileide Braga de Castro.
+              </p>
+            </div>
+          </div>
+          <!-- 🔗 SUBSTITUIR: troque o href abaixo pelo link direto do PDF ou da página da dissertação -->
+          <a href="https://biblioteca.ifce.edu.br/index.asp?codigo_sophia=144360" target="_blank" rel="noopener noreferrer" class="toolbar-btn ativo shrink-0" aria-label="Abrir ou baixar dissertação em PDF">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Baixar PDF</span>
+          </a>
         </div>
       </div>
-      <!-- 🔗 SUBSTITUIR: troque o href abaixo pelo link direto do PDF ou da página da dissertação -->
-      <a href="https://biblioteca.ifce.edu.br/index.asp?codigo_sophia=144360" target="_blank" rel="noopener noreferrer" class="toolbar-btn ativo shrink-0" aria-label="Abrir ou baixar dissertação em PDF">
-        <i class="fa-solid fa-download" aria-hidden="true"></i>
-        <span class="hidden sm:inline">Baixar PDF</span>
-      </a>
     </div>
-  </div>
-</div>
 
-    <footer class="border-t border-slate-200 dark:border-slate-800 py-4 px-6 text-center text-sm text-slate-500 dark:text-slate-400 no-print mt-auto">
-      <p>&copy; 2026 — Mestrado em Ensino de Ciências e Matemática - Fortaleza, CE · <span class="font-mono">v1.0</span></p>
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-3 px-5 text-center text-sm text-slate-500 dark:text-slate-400 no-print mt-auto">
+      <p>&copy; 2026 — Mestrado em Ensino de Ciências e Matemática - Fortaleza, CE · <span class="font-mono">v1.1</span></p>
     </footer>
   </main>
 </div>
@@ -1000,7 +1037,6 @@ function toggleModoLeitura() {
   btn.classList.toggle('ativo', on); btn.setAttribute('aria-pressed', on);
 }
 function setFontSize(size) {
-  /* ✨ Atualizado para refletir a nova base tipográfica */
   const map = { sm: '0.98rem', md: '1.08rem', lg: '1.28rem' };
   document.documentElement.style.setProperty('--fonte-corpo', map[size] || '1.08rem');
 }
@@ -1098,7 +1134,7 @@ document.addEventListener('DOMContentLoaded', function () {
   Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
   Chart.defaults.font.weight = '600';
 
-  /* ✨ FIGURA 1 — agora STACKED BAR 100% horizontal */
+  /* FIGURA 1 — STACKED BAR 100% horizontal */
   charts.sampleChart = new Chart(document.getElementById('sampleChart'), {
     type: 'bar',
     data: {
@@ -1145,7 +1181,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  /* ✨ FIGURA 2 — labels completos */
+  /* FIGURA 2 — labels completos */
   charts.generalStatsChart = new Chart(document.getElementById('generalStatsChart'), {
     type: 'bar',
     data: {
@@ -1244,7 +1280,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  /* ✨ Aplicar highlight de percentuais após charts */
   setTimeout(applyPctHighlight, 200);
 });
 
@@ -1344,12 +1379,48 @@ function generateExecutivePDF() {
         <p style="font-size:9pt;text-align:justify;margin:0 0 5px;">A pesquisa investigou as percepções de <strong>20 professores</strong> do 9º ano EF de Maracanaú/CE (52,6% de um universo de 38) sobre o uso da <strong>Inteligência Artificial Generativa (IAG)</strong> no ensino de Álgebra. Dados coletados entre 2025 e 2026 via questionário online, entrevistas semiestruturadas e diário de campo.</p>
         <p style="font-size:9pt;text-align:justify;margin:0 0 6px;">Os resultados evidenciam que <strong>100% já utilizam IAG</strong> profissionalmente, mas <strong>75% não receberam formação específica</strong>. A IAG é concebida como <strong>"copiloto pedagógico"</strong> — apoio à mediação, nunca substituta — sendo valorizada para planejamento (95%), personalização (85%) e materiais didáticos (90%).</p>
 
-        <h2 style="font-size:11pt;color:#1e40af;border-left:4px solid #1e40af;padding:3px 0 3px 9px;margin:12px 0 6px;page-break-inside:avoid;font-weight:900;">2. Metodologia</h2>
-        <table width="100%" cellpadding="4" cellspacing="0" style="font-size:8.5pt;border:1px solid #cbd5e1;margin-bottom:8px;page-break-inside:avoid;">
-          <tr><td style="width:22%;background:#f1f5f9;font-weight:bold;border:1px solid #cbd5e1;">Delineamento</td><td style="border:1px solid #cbd5e1;">Pesquisa mista (quanti-qualitativa), exploratória e descritiva.</td></tr>
-          <tr><td style="background:#f1f5f9;font-weight:bold;border:1px solid #cbd5e1;">Amostra</td><td style="border:1px solid #cbd5e1;">20 professores do 9º ano EF, por conveniência (universo 38).</td></tr>
-          <tr><td style="background:#f1f5f9;font-weight:bold;border:1px solid #cbd5e1;">Instrumentos</td><td style="border:1px solid #cbd5e1;">Questionário Likert 5 pontos + 2 entrevistas semiestruturadas + diário de campo.</td></tr>
-          <tr><td style="background:#f1f5f9;font-weight:bold;border:1px solid #cbd5e1;">Análise</td><td style="border:1px solid #cbd5e1;">Estatística descritiva + Análise de Conteúdo (Bardin, 2011) com IRaMuTeQ.</td></tr>
+        <h2 style="font-size:11pt;color:#1e40af;border-left:4px solid #1e40af;padding:3px 0 3px 9px;margin:12px 0 6px;page-break-inside:avoid;font-weight:900;">2. Quadro-Síntese Metodológico</h2>
+        <table width="100%" cellpadding="4" cellspacing="0" style="font-size:7.5pt;border:1px solid #cbd5e1;margin-bottom:8px;page-break-inside:avoid;">
+          <tr style="background:#1e40af;color:#fff;">
+            <th style="padding:4px;border:1px solid #cbd5e1;text-align:left;width:22%;">Tipologia / Dimensão</th>
+            <th style="padding:4px;border:1px solid #cbd5e1;text-align:left;width:48%;">Conceito e Aplicação</th>
+            <th style="padding:4px;border:1px solid #cbd5e1;text-align:left;width:30%;">Referência Teórica</th>
+          </tr>
+          <tr>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Natureza</strong></td>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Aplicada</strong>: conhecimentos práticos sobre IAG no ensino de Álgebra.</td>
+            <td style="padding:4px;border:1px solid #cbd5e1;">Prodanov e Freitas (2013); Marconi e Lakatos (2003).</td>
+          </tr>
+          <tr>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Abordagem</strong></td>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Métodos Mistos</strong>: dados quantitativos e qualitativos.</td>
+            <td style="padding:4px;border:1px solid #cbd5e1;">Creswell (2014).</td>
+          </tr>
+          <tr>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Objetivos</strong></td>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Exploratória e Descritiva</strong>: percepções e usos docentes.</td>
+            <td style="padding:4px;border:1px solid #cbd5e1;">Gil (2002).</td>
+          </tr>
+          <tr>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Procedimento</strong></td>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Estudo de Caso Único Incorporado</strong> e <strong>Pesquisa de Campo</strong> — Maracanaú/CE.</td>
+            <td style="padding:4px;border:1px solid #cbd5e1;">Yin (2015); Gil (2002); Marconi e Lakatos (2003).</td>
+          </tr>
+          <tr>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Instrumentos</strong></td>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Triangulação</strong>: questionário Likert, workshop, diário, entrevistas.</td>
+            <td style="padding:4px;border:1px solid #cbd5e1;">Creswell (2014); Yin (2015).</td>
+          </tr>
+          <tr>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Análise Quant.</strong></td>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Estatística Descritiva e Atitudinal</strong> — Excel e RStudio.</td>
+            <td style="padding:4px;border:1px solid #cbd5e1;">Santos <em>et al.</em> (2025); Brasil (2026b).</td>
+          </tr>
+          <tr>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Análise Qual.</strong></td>
+            <td style="padding:4px;border:1px solid #cbd5e1;"><strong>Análise Textual Assistida</strong> — IRaMuTeQ (CHD / Reinert).</td>
+            <td style="padding:4px;border:1px solid #cbd5e1;">Ratinaud (2009, 2014); Camargo e Justo (2013).</td>
+          </tr>
         </table>
 
         <h2 style="font-size:11pt;color:#1e40af;border-left:4px solid #1e40af;padding:3px 0 3px 9px;margin:12px 0 6px;page-break-inside:avoid;font-weight:900;">3. Perfil da Amostra e Estatísticas</h2>
@@ -1486,7 +1557,9 @@ function generateExecutivePDF() {
               KASNECI, E. et al. ChatGPT for good? <em>Learn. Indiv. Differ.</em>, v. 103, 2023.
             </td>
             <td width="50%" style="vertical-align:top;padding-left:5px;">
-              LIMA, F. E. A. de; CASTRO, J. B. de. <em>Práticas pedagógicas no ensino de álgebra no 9º ano: uma análise dos desafios e potenciais da IAG</em>. 2026. 115 f. Dissertação (Mestrado em Ensino de Ciências e Matemática) — IFCE, Fortaleza, 2026.<br><br>
+              LIMA, F. E. A. de; CASTRO, J. B. de. <em>Práticas pedagógicas no ensino de álgebra no 9º ano: uma análise dos desafios e potenciais da IAG</em>. 2026. 122 f. Dissertação (Mestrado em Ensino de Ciências e Matemática) — IFCE, Fortaleza, 2026.<br><br>
+              LIMA, F. E. A. de; CASTRO, J. B. de. Contribuições pedagógicas do Scratch e da programação em blocos no ensino de álgebra: uma revisão sistemática assistida por inteligência artificial. <em>Boletim Cearense de Educação e História da Matemática</em>, v. 13, n. 35, p. 1–21, 2026.<br><br>
+              LIMA, F. E. A. de; CASTRO, J. B. de. Avaliação da Qualidade de Itens de Matemática Gerados por Inteligência Artificial Generativa. <em>REVISTA INTERSABERES</em>, v. 21, p. e26do302, 2026.<br><br>
               MISHRA, P.; KOEHLER, M. J. TPACK. <em>Teach. Coll. Rec.</em>, v. 108, n. 6, 2006.<br><br>
               MOREIRA, J. A. et al. IA na educação. <em>Educ. &amp; Soc.</em>, v. 44, 2023.<br><br>
               RIBEIRO, L. R.; NAVARRO, E. R.; KALINKE, M. A. IA generativa e ensino de Matemática. <em>Rev. Par. Educ. Mat.</em>, v. 13, 2024.<br><br>
@@ -1496,8 +1569,7 @@ function generateExecutivePDF() {
               SILVA, B. D.; KAMPFF, A. C. TD na prática docente. <em>Rev. Port. Educ.</em>, v. 36, 2023.<br><br>
               SILVA JUNIOR, A. S.; QUARTIERI, M. T. IAG e planejamento docente. <em>Acta Sci.</em>, v. 27, 2025.<br><br>
               UNESCO. <em>Guidance for generative AI in education and research</em>. Paris, 2025.<br><br>
-              WARDAT, Y. et al. ChatGPT and mathematics education. <em>Contemp. Educ. Technol.</em>, v. 15, 2023.<br><br>
-              WU, T. et al. Generative AI in mathematics education. <em>ETR&amp;D</em>, v. 74, 2026.
+              WARDAT, Y. et al. ChatGPT and mathematics education. <em>Contemp. Educ. Technol.</em>, v. 15, 2023.
             </td>
           </tr>
         </table>
