@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Executivo | Pesquisa Mestrado IAG Maracanaú 2026</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config = { darkMode: 'class' }</script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+  /* ================================================================
+     🎨 DESIGN SYSTEM — TOKENS CENTRAIS
+     ================================================================ */
+  :root {
+    --fonte-base: 18px;          /* ↑ Aumentado de 17px → 18px */
+    --fonte-corpo: 1.08rem;      /* ↑ Aumentado de 1.02rem → 1.08rem */
+
+    --brand-50:  #eff6ff;
+    --brand-100: #dbeafe;
+    --brand-500: #3b82f6;
+    --brand-600: #2563eb;
+    --brand-700: #1d4ed8;
+    --brand-900: #1e3a8a;
+
+    --emerald-500: #10b981;
+    --emerald-600: #059669;
+    --violet-500:  #8b5cf6;
+    --violet-600:  #7c3aed;
+    --amber-500:   #f59e0b;
+    --amber-600:   #d97706;
+
+    --ink-900: #0f172a;
+    --ink-800: #1e293b;
+    --ink-700: #334155;
+    --ink-500: #64748b;
+    --ink-400: #94a3b8;
+    --ink-200: #e2e8f0;
+    --ink-100: #f1f5f9;
+
+    --shadow-xs: 0 1px 2px 0 rgba(15,23,42,.05);
+    --shadow-sm: 0 1px 3px 0 rgba(15,23,42,.08), 0 1px 2px -1px rgba(15,23,42,.06);
+    --shadow-md: 0 4px 6px -1px rgba(15,23,42,.08), 0 2px 4px -2px rgba(15,23,42,.06);
+    --shadow-lg: 0 10px 15px -3px rgba(15,23,42,.10), 0 4px 6px -4px rgba(15,23,42,.08);
+    --shadow-xl: 0 20px 25px -5px rgba(15,23,42,.12), 0 8px 10px -6px rgba(15,23,42,.08);
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+  }
+
+  html { font-size: var(--fonte-base); scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: var(--fonte-corpo);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color .3s, color .3s;
+  }
+  h1,h2,h3,h4,h5 { font-family: 'Inter', sans-serif; letter-spacing: -0.02em; font-weight: 800; }
+
+  /* ===== ✨ Destaque de percentuais em textos ===== */
+  .pct {
+    font-weight: 800;
+    color: var(--brand-700);
+    background: linear-gradient(180deg, transparent 52%, rgba(59,130,246,.24) 52%);
+    padding: 0 3px;
+    border-radius: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .dark .pct {
+    color: #93c5fd;
+    background: linear-gradient(180deg, transparent 52%, rgba(59,130,246,.36) 52%);
+  }
+
+  /* ===== Sidebar ===== */
+  .sidebar { transition: width .35s cubic-bezier(.4,0,.2,1); }
+  .sidebar.collapsed { width: 76px !important; }
+  .sidebar.collapsed .nav-text, .sidebar.collapsed .sidebar-title, .sidebar.collapsed .sidebar-footer-text { display:none !important; }
+  .sidebar.collapsed .nav-link { justify-content: center !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .sidebar.collapsed .sidebar-header { justify-content: center !important; }
+
+  .nav-link {
+    position: relative;
+    transition: all .2s ease;
+    border-radius: var(--radius-sm);
+  }
+  .nav-link.active {
+    background: linear-gradient(90deg, rgba(59,130,246,.18), rgba(59,130,246,.08));
+    color: #fff !important;
+    box-shadow: inset 3px 0 0 #3b82f6;
+  }
+  .nav-link.active i { color: #60a5fa !important; }
+
+  /* ===== Acessibilidade ===== */
+  .skip-link {
+    position: absolute; top: -60px; left: 8px;
+    background: var(--ink-800); color: #fff;
+    padding: 10px 16px; border-radius: 8px;
+    z-index: 9999; transition: top .2s; font-weight: 600;
+  }
+  .skip-link:focus { top: 8px; }
+  *:focus-visible {
+    outline: 3px solid #fbbf24 !important;
+    outline-offset: 2px !important;
+    border-radius: 6px;
+  }
+
+  body.alto-contraste { background: #000 !important; color: #fff !important; }
+  body.alto-contraste .card-custom,
+  body.alto-contraste .figure-card,
+  body.alto-contraste header,
+  body.alto-contraste main,
+  body.alto-contraste footer,
+  body.alto-contraste #landingScreen > div {
+    background: #0a0a0a !important;
+    border: 2px solid #fff !important;
+    color: #fff !important;
+  }
+  body.alto-contraste .kpi-card {
+    background: #000 !important;
+    border: 2px solid #fff !important;
+  }
+  body.alto-contraste a, body.alto-contraste button { color: #ffff00 !important; }
+  body.alto-contraste .pct { background: transparent !important; color: #ffff00 !important; }
+
+  body.modo-leitura .sidebar { display: none !important; }
+  body.modo-leitura header { position: static !important; }
+
+  /* ===== Cards ===== */
+  .card-custom {
+    border: 1px solid rgba(148,163,184,.16);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    background: #fff;
+  }
+  .dark .card-custom {
+    background: #0b1220;
+    border-color: rgba(148,163,184,.10);
+    box-shadow: 0 4px 12px -4px rgba(0,0,0,.4);
+  }
+  .card-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(59,130,246,.25);
+  }
+
+  /* ===== KPI Cards ===== */
+  .kpi-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    padding: 1.5rem 1.35rem 1.35rem;
+    color: #fff;
+    isolation: isolate;
+    box-shadow: 0 12px 24px -10px rgba(15,23,42,.35);
+    transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s;
+  }
+  .kpi-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 20px 36px -12px rgba(15,23,42,.4);
+  }
+  .kpi-card::after {
+    content:'';
+    position:absolute; inset:0; z-index:-1;
+    background: radial-gradient(circle at 100% 0%, rgba(255,255,255,.22), transparent 55%);
+  }
+  .kpi-card::before {
+    content:'';
+    position:absolute; inset:0; z-index:-1;
+    background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.15) 100%);
+    pointer-events: none;
+  }
+  .kpi-card .kpi-icone {
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.22);
+    backdrop-filter: blur(8px);
+    display: grid; place-items: center;
+    font-size: 19px;
+    margin-bottom: .85rem;
+    border: 1px solid rgba(255,255,255,.15);
+  }
+  .kpi-card .kpi-valor {
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-card .kpi-sufixo {
+    font-size: 1.05rem;
+    font-weight: 600;
+    opacity: .85;
+    margin-left: 2px;
+  }
+  .kpi-card .kpi-label {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-weight: 800;
+    opacity: .92;
+    margin-bottom: .35rem;
+  }
+  .kpi-card .kpi-contexto {
+    font-size: .85rem;
+    opacity: .92;
+    margin-top: .55rem;
+    line-height: 1.4;
+  }
+  .kpi-card .kpi-tag {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-top: .65rem;
+    background: rgba(255,255,255,.25);
+    backdrop-filter: blur(4px);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+  .kpi-bg-1 { background: linear-gradient(135deg,#1d4ed8 0%,#3b82f6 60%,#60a5fa 100%); }
+  .kpi-bg-2 { background: linear-gradient(135deg,#047857 0%,#10b981 60%,#34d399 100%); }
+  .kpi-bg-3 { background: linear-gradient(135deg,#6d28d9 0%,#8b5cf6 60%,#a78bfa 100%); }
+  .kpi-bg-4 { background: linear-gradient(135deg,#b45309 0%,#f59e0b 60%,#fbbf24 100%); }
+
+  /* ===== Figure Cards ===== */
+  .figure-card {
+    background:#fff;
+    border: 1px solid rgba(148,163,184,.16);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow .25s ease, border-color .25s ease;
+    box-shadow: var(--shadow-xs);
+  }
+  .dark .figure-card { background:#0b1220; border-color: rgba(148,163,184,.10); }
+  .figure-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(59,130,246,.22);
+  }
+  .figure-header {
+    padding: 1.2rem 1.4rem .8rem;
+    display: flex; justify-content: space-between;
+    gap: 1rem; align-items: flex-start;
+    border-bottom: 1px solid rgba(148,163,184,.12);
+  }
+  .figure-numero {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 800;
+    color: #1d4ed8;
+    background: #dbeafe;
+    padding: 3px 9px;
+    border-radius: 6px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .dark .figure-numero { background: #1e3a8a; color: #93c5fd; }
+  .figure-titulo {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink-900);
+    margin: .4rem 0 .2rem;
+  }
+  .dark .figure-titulo { color: #f1f5f9; }
+  .figure-caption {
+    font-size: .85rem;
+    color: var(--ink-500);
+    line-height: 1.45;
+  }
+  .dark .figure-caption { color: var(--ink-400); }
+  .figure-acoes { display: flex; gap: .4rem; flex-shrink: 0; }
+  .btn-acao {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    border: 1px solid rgba(148,163,184,.32);
+    background: transparent;
+    color: var(--ink-700);
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: all .18s ease;
+    font-size: .85rem;
+  }
+  .btn-acao:hover {
+    background: var(--brand-600);
+    color: #fff;
+    border-color: var(--brand-600);
+    transform: scale(1.06);
+    box-shadow: 0 4px 10px -2px rgba(37,99,235,.4);
+  }
+  .dark .btn-acao { color: #cbd5e1; border-color: rgba(148,163,184,.28); }
+  .figure-body { padding: 1.15rem 1.4rem 1.35rem; }
+  .figure-source {
+    padding: .8rem 1.4rem;
+    background: var(--ink-100);
+    border-top: 1px solid rgba(148,163,184,.12);
+    font-size: .76rem;
+    color: var(--ink-500);
+    font-style: italic;
+  }
+  .dark .figure-source { background: #080f1e; color: var(--ink-400); border-color: rgba(148,163,184,.10); }
+
+  /* ===== Toolbar ===== */
+  .toolbar-btn {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: .86rem;
+    font-weight: 600;
+    border: 1px solid rgba(148,163,184,.28);
+    background: transparent;
+    color: var(--ink-700);
+    cursor: pointer;
+    transition: all .18s ease;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .toolbar-btn:hover {
+    background: var(--brand-600);
+    color: #fff;
+    border-color: var(--brand-600);
+    box-shadow: 0 4px 10px -2px rgba(37,99,235,.35);
+  }
+  .toolbar-btn.ativo {
+    background: var(--brand-600);
+    color: #fff;
+    border-color: var(--brand-600);
+    box-shadow: 0 4px 10px -2px rgba(37,99,235,.35);
+  }
+  .dark .toolbar-btn { color: #cbd5e1; border-color: rgba(148,163,184,.22); }
+  .dark .toolbar-btn:hover, .dark .toolbar-btn.ativo { background: #3b82f6; border-color: #3b82f6; }
+
+  .filtro-btn {
+    padding: 8px 16px;
+    border-radius: 9px;
+    font-size: .86rem;
+    font-weight: 700;
+    border: 1px solid rgba(148,163,184,.28);
+    background: transparent;
+    color: var(--ink-700);
+    cursor: pointer;
+    transition: all .18s ease;
+  }
+  .filtro-btn:hover { border-color: var(--brand-600); color: var(--brand-600); }
+  .filtro-btn.ativo {
+    background: var(--ink-800);
+    color: #fff;
+    border-color: var(--ink-800);
+    box-shadow: 0 4px 10px -2px rgba(15,23,42,.25);
+  }
+  .dark .filtro-btn { color: #cbd5e1; }
+  .dark .filtro-btn.ativo { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+
+  /* ===== Animations ===== */
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  .fade-up { animation: fadeUp .8s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(24px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  .pulse-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 0 0 rgba(16,185,129,.6);
+    animation: pulse 2s infinite;
+    margin-right: 6px;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(16,185,129,.6); }
+    70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+
+  /* ===== Hero button ===== */
+  .btn-hero {
+    display: inline-flex; align-items: center; gap: .65rem;
+    padding: 1rem 2rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--brand-700);
+    font-weight: 800;
+    font-size: 1.08rem;
+    box-shadow: 0 16px 40px -12px rgba(0,0,0,.45);
+    transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s;
+    border: none;
+    cursor: pointer;
+    letter-spacing: -.01em;
+  }
+  .btn-hero:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 24px 50px -12px rgba(0,0,0,.5);
+  }
+  .btn-hero i { transition: transform .25s; }
+  .btn-hero:hover i { transform: translateX(5px); }
+
+  /* ===== Print ===== */
+  @media print {
+    body { background: white !important; color: black !important; font-size: 11pt; }
+    .no-print, .sidebar, header, footer, #landingScreen { display: none !important; }
+    .tab-pane { display: block !important; opacity: 1 !important; visibility: visible !important; page-break-after: always; }
+    .card-custom, .figure-card, .kpi-card { break-inside: avoid; page-break-inside: avoid; box-shadow: none !important; }
+    .kpi-card { background: #f1f5f9 !important; color: var(--ink-900) !important; border: 1px solid #cbd5e1 !important; }
+  }
+
+  /* ===== Scrollbar ===== */
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  .dark ::-webkit-scrollbar-thumb { background: #475569; }
+  .dark ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+  /* ===== Landing specifics ===== */
+  .hero-mesh {
+    background:
+      radial-gradient(at 20% 20%, rgba(59,130,246,.35) 0%, transparent 50%),
+      radial-gradient(at 80% 60%, rgba(139,92,246,.30) 0%, transparent 50%),
+      radial-gradient(at 40% 90%, rgba(16,185,129,.20) 0%, transparent 50%),
+      linear-gradient(135deg, #1d4ed8 0%, #4338ca 50%, #6d28d9 100%);
+  }
+
+  .axis-card { position: relative; overflow: hidden; }
+  .axis-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height: 4px;
+    background: currentColor; opacity: .9;
+  }
+
+  /* ===== Reading table ===== */
+  .reading-table th, .reading-table td { vertical-align: top !important; }
+  .reading-table a { word-break: break-word; }
+</style>
+</head>
+
+<body class="h-full overflow-x-hidden bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 antialiased">
+
+<!-- ============================================================ -->
+<!-- ================= LANDING SCREEN =========================== -->
+<!-- ============================================================ -->
+<section id="landingScreen" class="min-h-screen lg:h-screen lg:overflow-hidden">
+  <div class="grid grid-cols-1 lg:grid-cols-2 lg:h-screen">
+
+    <!-- ============ COLUNA ESQUERDA: PREVIEW ============ -->
+    <div class="bg-slate-50 dark:bg-slate-950 p-6 md:p-8 lg:p-12 flex items-center justify-center lg:overflow-hidden fade-up">
+      <div class="max-w-lg w-full">
+        <div class="inline-flex items-center gap-2 bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 px-3.5 py-1.5 rounded-full text-xs font-bold mb-5 tracking-wide uppercase">
+          <i class="fa-solid fa-brain text-xs" aria-hidden="true"></i>
+          <span>Produto Educacional · Mestrado 2026</span>
+        </div>
+
+        <h1 class="text-3xl md:text-4xl lg:text-[2.65rem] font-black text-slate-900 dark:text-white leading-[1.08] mb-4 tracking-tight">
+          Inteligência Artificial Generativa no <span class="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">ensino de Álgebra</span>
+        </h1>
+        <p class="text-base md:text-lg text-slate-600 dark:text-slate-300 mb-7 leading-relaxed">
+          Pesquisa de mestrado com professores do 9º ano em <strong class="text-slate-900 dark:text-white">Maracanaú/CE</strong> — ciclo 2025/2026.
+        </p>
+
+        <!-- Mini-KPIs compactos -->
+        <div class="grid grid-cols-4 gap-2.5 mb-6">
+          <div class="bg-white dark:bg-slate-900 rounded-xl p-3 text-center border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+            <div class="text-xl md:text-2xl font-black text-blue-600 dark:text-blue-400 leading-none tracking-tight">20</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1.5 leading-tight font-semibold uppercase tracking-wider">Docentes</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-xl p-3 text-center border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+            <div class="text-xl md:text-2xl font-black text-emerald-600 dark:text-emerald-400 leading-none tracking-tight">100%</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1.5 leading-tight font-semibold uppercase tracking-wider">Usam IAG</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-xl p-3 text-center border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+            <div class="text-xl md:text-2xl font-black text-violet-600 dark:text-violet-400 leading-none tracking-tight">85%</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1.5 leading-tight font-semibold uppercase tracking-wider">Especialistas</div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 rounded-xl p-3 text-center border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+            <div class="text-xl md:text-2xl font-black text-amber-600 dark:text-amber-400 leading-none tracking-tight">75%</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-1.5 leading-tight font-semibold uppercase tracking-wider">Sem form.</div>
+          </div>
+        </div>
+
+        <!-- Achado-chave -->
+        <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border-l-4 border-l-blue-600 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <p class="text-sm md:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <i class="fa-solid fa-star text-amber-500 me-1.5" aria-hidden="true"></i>
+            <strong class="text-slate-900 dark:text-white">Achado central:</strong> a IAG é vista como <strong class="text-blue-700 dark:text-blue-400">"copiloto pedagógico"</strong> — nunca como substituta do professor.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ COLUNA DIREITA: CTA ============ -->
+    <div class="hero-mesh p-6 md:p-8 lg:p-12 flex items-center justify-center relative overflow-hidden fade-up" style="animation-delay:.15s">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full -translate-y-1/3 translate-x-1/3 pointer-events-none blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-80 h-80 bg-white/10 rounded-full translate-y-1/3 -translate-x-1/3 pointer-events-none blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 w-96 h-96 bg-violet-400/20 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none blur-3xl"></div>
+
+      <div class="relative max-w-sm text-white text-center">
+        <div class="inline-flex items-center justify-center rounded-2xl bg-white/15 backdrop-blur-md mb-6 ring-1 ring-white/25" style="width:72px;height:72px;">
+          <i class="fa-solid fa-chart-line text-3xl" aria-hidden="true"></i>
+        </div>
+
+        <h2 class="text-2xl md:text-[1.7rem] font-black mb-3 leading-tight tracking-tight">
+          Explore os resultados completos
+        </h2>
+        <p class="text-blue-100 text-base md:text-lg mb-7 leading-relaxed">
+          4 figuras interativas · 8 eixos Likert · análise qualitativa · leitura recomendada · PDF executivo completo.
+        </p>
+
+        <button onclick="entrarDashboard()" class="btn-hero" aria-label="Entrar no dashboard completo">
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <span>Acessar Dashboard</span>
+        </button>
+
+        <p class="text-xs text-blue-100 mt-6 opacity-90 leading-relaxed">
+          <i class="fa-solid fa-universal-access me-1.5" aria-hidden="true"></i>
+          Acessível: Libras · Alto contraste · Leitura em voz alta · Fonte ajustável
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ================= DASHBOARD APP ============================ -->
+<!-- ============================================================ -->
+<div id="dashboardApp" class="hidden h-full flex-col md:flex-row overflow-x-hidden">
+  <a href="#conteudoPrincipal" class="skip-link">Ir para o conteúdo principal</a>
+
+  <nav id="sidebar" aria-label="Navegação principal" class="sidebar w-64 min-h-screen bg-slate-900 dark:bg-black text-white p-4 flex flex-col justify-between shrink-0 shadow-2xl relative z-20 transition-all duration-300 no-print border-r border-slate-800">
+    <div>
+      <div class="flex items-center justify-between mb-8 px-2">
+        <div class="flex items-center space-x-3 overflow-hidden sidebar-header">
+          <div class="bg-gradient-to-br from-blue-500 to-violet-600 p-2.5 rounded-xl text-white shadow-lg shrink-0 ring-1 ring-white/20">
+            <i class="fa-solid fa-brain text-lg" aria-hidden="true"></i>
+          </div>
+          <div class="sidebar-title overflow-hidden">
+            <h1 class="font-black text-base leading-tight truncate tracking-tight">IAG Maracanaú</h1>
+            <span class="text-[11px] text-blue-300/90 truncate block font-medium">Pesquisa 2026</span>
+          </div>
+        </div>
+        <button onclick="toggleSidebar()" aria-label="Recolher ou expandir menu" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors"><i id="sidebarToggleIcon" class="fa-solid fa-angles-left" aria-hidden="true"></i></button>
+      </div>
+
+      <div class="space-y-1 flex flex-col" id="dashboardTabs" role="tablist">
+        <button class="nav-link active flex items-center space-x-3 w-full py-3 px-3.5 font-semibold text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all" data-bs-toggle="pill" data-bs-target="#overview" type="button" role="tab" aria-selected="true" aria-controls="overview">
+          <i class="fa-solid fa-chart-pie w-5 text-center text-blue-400" aria-hidden="true"></i><span class="nav-text truncate">Visão Geral</span>
+        </button>
+        <button class="nav-link flex items-center space-x-3 w-full py-3 px-3.5 font-semibold text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all" data-bs-toggle="pill" data-bs-target="#infrastructure" type="button" role="tab" aria-controls="infrastructure">
+          <i class="fa-solid fa-wifi w-5 text-center text-emerald-400" aria-hidden="true"></i><span class="nav-text truncate">Perfil & Infraestrutura</span>
+        </button>
+        <button class="nav-link flex items-center space-x-3 w-full py-3 px-3.5 font-semibold text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all" data-bs-toggle="pill" data-bs-target="#likert" type="button" role="tab" aria-controls="likert">
+          <i class="fa-solid fa-sliders w-5 text-center text-violet-400" aria-hidden="true"></i><span class="nav-text truncate">Eixos Likert</span>
+        </button>
+        <button class="nav-link flex items-center space-x-3 w-full py-3 px-3.5 font-semibold text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all" data-bs-toggle="pill" data-bs-target="#qualitative" type="button" role="tab" aria-controls="qualitative">
+          <i class="fa-solid fa-comments w-5 text-center text-amber-400" aria-hidden="true"></i><span class="nav-text truncate">Análise Qualitativa</span>
+        </button>
+        <button class="nav-link flex items-center space-x-3 w-full py-3 px-3.5 font-semibold text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all" data-bs-toggle="pill" data-bs-target="#conclusions" type="button" role="tab" aria-controls="conclusions">
+          <i class="fa-solid fa-graduation-cap w-5 text-center text-cyan-400" aria-hidden="true"></i><span class="nav-text truncate">Conclusões & Método</span>
+        </button>
+        <!-- ✨ NOVO: Leitura -->
+        <button class="nav-link flex items-center space-x-3 w-full py-3 px-3.5 font-semibold text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all" data-bs-toggle="pill" data-bs-target="#reading" type="button" role="tab" aria-controls="reading">
+          <i class="fa-solid fa-book-open-reader w-5 text-center text-rose-400" aria-hidden="true"></i><span class="nav-text truncate">Leitura</span>
+        </button>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-slate-700/60 px-2 sidebar-footer-text text-xs text-slate-400">
+      <p class="font-bold text-slate-200 tracking-tight">Mestrado Profissional</p>
+      <p class="mt-1 text-[11px] leading-relaxed">Ensino de Matemática & IAG</p>
+      <p class="mt-2 flex items-center gap-1.5 text-[10px] text-emerald-400"><span class="pulse-dot"></span>Dados atualizados</p>
+    </div>
+  </nav>
+
+  <main id="conteudoPrincipal" class="flex-1 flex flex-col min-h-screen overflow-y-auto max-h-screen">
+    <header class="sticky top-0 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl px-4 md:px-6 py-3 border-b border-slate-200 dark:border-slate-800 shadow-sm no-print">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="voltarLanding()" class="toolbar-btn" title="Voltar à capa" aria-label="Voltar à tela inicial">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span class="hidden md:inline">Capa</span>
+          </button>
+          <div>
+            <h2 class="text-base md:text-lg font-black text-slate-900 dark:text-white leading-tight tracking-tight">Dashboard — IAG no Ensino de Álgebra</h2>
+            <p class="text-[11px] md:text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">Maracanaú/CE · 9º ano EF · 2026</p>
+          </div>
+        </div>
+        <div class="flex items-center flex-wrap gap-1.5 no-print" role="toolbar" aria-label="Barra de acessibilidade">
+          <button onclick="toggleDarkMode()" class="toolbar-btn" aria-label="Tema claro/escuro"><i id="themeIcon" class="fa-solid fa-moon" aria-hidden="true"></i><span class="hidden lg:inline">Tema</span></button>
+          <button onclick="toggleAltoContraste()" class="toolbar-btn" id="btnContraste" aria-pressed="false"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span class="hidden lg:inline">Contraste</span></button>
+          <div class="flex" role="group" aria-label="Fonte">
+            <button onclick="setFontSize('sm')" class="toolbar-btn rounded-r-none border-r-0" aria-label="Fonte menor">A-</button>
+            <button onclick="setFontSize('md')" class="toolbar-btn rounded-none border-r-0" aria-label="Fonte padrão">A</button>
+            <button onclick="setFontSize('lg')" class="toolbar-btn rounded-l-none" aria-label="Fonte maior">A+</button>
+          </div>
+          <button onclick="toggleModoLeitura()" class="toolbar-btn" id="btnLeitura" aria-pressed="false"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span class="hidden lg:inline">Leitura</span></button>
+          <button onclick="lerEmVozAlta()" class="toolbar-btn" id="btnTTS"><i class="fa-solid fa-volume-high" aria-hidden="true"></i><span class="hidden lg:inline">Ouvir</span></button>
+          <button class="toolbar-btn" data-bs-toggle="modal" data-bs-target="#librasModal"><i class="fa-solid fa-hands-asl-interpreting" aria-hidden="true"></i><span class="hidden lg:inline">Libras</span></button>
+          <button onclick="generateExecutivePDF()" id="exportPdfBtn" class="toolbar-btn ativo"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span class="hidden sm:inline">Exportar PDF</span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 p-4 md:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
+      <div class="tab-content" id="dashboardContent">
+
+        <!-- TAB 1 -->
+        <div class="tab-pane fade show active" id="overview" role="tabpanel">
+          <section class="card-custom p-5 md:p-6 mb-6 border-l-4 border-l-blue-600 bg-gradient-to-br from-white to-blue-50/40 dark:from-slate-900 dark:to-blue-950/20">
+            <div class="flex items-start gap-4">
+              <div class="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 shrink-0 ring-1 ring-blue-200/50 dark:ring-blue-800/50">
+                <i class="fa-solid fa-lightbulb text-lg" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3 class="font-black text-slate-900 dark:text-white mb-1.5 tracking-tight">Resumo em 30 segundos</h3>
+                <p class="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <strong class="text-slate-900 dark:text-white">20 professores</strong> do 9º ano de Maracanaú participaram. <strong class="text-slate-900 dark:text-white">Todos (100%)</strong> usam IAG no dia a dia, mas <strong class="text-amber-600 dark:text-amber-400">75% nunca receberam formação</strong>. Enxergam a IAG como <strong class="text-blue-700 dark:text-blue-400">"copiloto pedagógico"</strong> — nunca substituta — e pedem capacitação em <em>letramento em IA</em>.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="mb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="kpi-card kpi-bg-1"><div class="kpi-icone"><i class="fa-solid fa-users" aria-hidden="true"></i></div><div class="kpi-label">Amostra</div><div class="kpi-valor">20 <span class="kpi-sufixo">/ 38</span></div><div class="kpi-contexto">Professores do 9º ano (52,6%)</div><span class="kpi-tag">Significativa</span></div>
+              <div class="kpi-card kpi-bg-2"><div class="kpi-icone"><i class="fa-solid fa-robot" aria-hidden="true"></i></div><div class="kpi-label">Uso de IAG</div><div class="kpi-valor">100<span class="kpi-sufixo">%</span></div><div class="kpi-contexto">Adoção na prática profissional</div><span class="kpi-tag">Universal</span></div>
+              <div class="kpi-card kpi-bg-3"><div class="kpi-icone"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div><div class="kpi-label">Qualificação</div><div class="kpi-valor">85<span class="kpi-sufixo">%</span></div><div class="kpi-contexto">Especialização lato sensu</div><span class="kpi-tag">Qualificado</span></div>
+              <div class="kpi-card kpi-bg-4"><div class="kpi-icone"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div><div class="kpi-label">Lacuna</div><div class="kpi-valor">75<span class="kpi-sufixo">%</span></div><div class="kpi-contexto">Sem formação em IAG/TD</div><span class="kpi-tag">Prioritária</span></div>
+            </div>
+          </section>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <figure class="figure-card">
+              <div class="figure-header">
+                <div><span class="figure-numero">Figura 1</span><h4 class="figure-titulo">Distribuição da amostra</h4><p class="figure-caption">Composição dos 20 respondentes por gênero e vínculo (escala 100%).</p></div>
+                <div class="figure-acoes">
+                  <button onclick="downloadChart('sampleChart','figura-1-amostra')" class="btn-acao" aria-label="Baixar PNG"><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+                  <button onclick="exportChartCSV('sampleChart','figura-1-amostra')" class="btn-acao" aria-label="Baixar CSV"><i class="fa-solid fa-table" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <div class="figure-body"><div class="relative h-72"><canvas id="sampleChart" role="img"></canvas></div></div>
+              <footer class="figure-source">Fonte: Dados da pesquisa de campo (Maracanaú, 2026).</footer>
+            </figure>
+            <figure class="figure-card">
+              <div class="figure-header">
+                <div><span class="figure-numero">Figura 2</span><h4 class="figure-titulo">Estatísticas gerais</h4><p class="figure-caption">Principais indicadores sociodemográficos e de uso.</p></div>
+                <div class="figure-acoes">
+                  <button onclick="downloadChart('generalStatsChart','figura-2-estatisticas')" class="btn-acao" aria-label="Baixar PNG"><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+                  <button onclick="exportChartCSV('generalStatsChart','figura-2-estatisticas')" class="btn-acao" aria-label="Baixar CSV"><i class="fa-solid fa-table" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <div class="figure-body"><div class="relative h-72"><canvas id="generalStatsChart" role="img"></canvas></div></div>
+              <footer class="figure-source">Fonte: Dados da pesquisa de campo (Maracanaú, 2026).</footer>
+            </figure>
+          </div>
+        </div>
+
+        <!-- TAB 2 -->
+        <div class="tab-pane fade" id="infrastructure" role="tabpanel">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+            <article class="card-custom p-5">
+              <div class="flex items-center gap-3 mb-5"><div class="p-2.5 bg-sky-50 dark:bg-sky-950 text-sky-600 rounded-xl ring-1 ring-sky-100 dark:ring-sky-900"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div><div><h4 class="font-bold text-base tracking-tight">Internet</h4><span class="text-xs text-slate-400 font-medium">Fixa & móvel</span></div></div>
+              <div class="space-y-3.5">
+                <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Banda larga/móvel</span><strong class="text-sky-600 dark:text-sky-400 tabular-nums">70%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-sky-400 to-sky-600 h-2.5 rounded-full transition-all duration-700" style="width:70%"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Uso simultâneo</span><strong class="text-sky-600 dark:text-sky-400 tabular-nums">50%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-sky-400 to-sky-600 h-2.5 rounded-full transition-all duration-700" style="width:50%"></div></div></div>
+              </div>
+            </article>
+            <article class="card-custom p-5">
+              <div class="flex items-center gap-3 mb-5"><div class="p-2.5 bg-violet-50 dark:bg-violet-950 text-violet-600 rounded-xl ring-1 ring-violet-100 dark:ring-violet-900"><i class="fa-solid fa-robot" aria-hidden="true"></i></div><div><h4 class="font-bold text-base tracking-tight">Uso de IAG</h4><span class="text-xs text-slate-400 font-medium">Adoção</span></div></div>
+              <div class="space-y-3.5">
+                <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Já utilizam</span><strong class="text-violet-600 dark:text-violet-400 tabular-nums">100%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-violet-400 to-violet-600 h-2.5 rounded-full transition-all duration-700" style="width:100%"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Sem formação</span><strong class="text-amber-600 dark:text-amber-400 tabular-nums">75%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-amber-400 to-amber-600 h-2.5 rounded-full transition-all duration-700" style="width:75%"></div></div></div>
+              </div>
+            </article>
+            <article class="card-custom p-5">
+              <div class="flex items-center gap-3 mb-5"><div class="p-2.5 bg-emerald-50 dark:bg-emerald-950 text-emerald-600 rounded-xl ring-1 ring-emerald-100 dark:ring-emerald-900"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div><div><h4 class="font-bold text-base tracking-tight">Equipamentos</h4><span class="text-xs text-slate-400 font-medium">Devices</span></div></div>
+              <div class="space-y-3.5">
+                <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Disponibilidade direta</span><strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">15%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-emerald-400 to-emerald-600 h-2.5 rounded-full transition-all duration-700" style="width:15%"></div></div></div>
+                <div><div class="flex justify-between text-sm mb-1.5"><span class="font-medium">Escolas com PCs</span><strong class="text-emerald-600 dark:text-emerald-400 tabular-nums">39%</strong></div><div class="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden"><div class="bg-gradient-to-r from-emerald-400 to-emerald-600 h-2.5 rounded-full transition-all duration-700" style="width:39%"></div></div></div>
+              </div>
+            </article>
+          </div>
+          <figure class="figure-card">
+            <div class="figure-header">
+              <div><span class="figure-numero">Figura 3</span><h4 class="figure-titulo">Ferramentas de IAG mais utilizadas</h4><p class="figure-caption">Frequência de uso por ferramenta (n=20).</p></div>
+              <div class="figure-acoes">
+                <button onclick="downloadChart('toolsChart','figura-3-ferramentas')" class="btn-acao" aria-label="Baixar PNG"><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+                <button onclick="exportChartCSV('toolsChart','figura-3-ferramentas')" class="btn-acao" aria-label="Baixar CSV"><i class="fa-solid fa-table" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="figure-body"><div class="relative h-72"><canvas id="toolsChart" role="img"></canvas></div></div>
+            <footer class="figure-source">Fonte: Dados da pesquisa de campo (Maracanaú, 2026).</footer>
+          </figure>
+        </div>
+
+        <!-- TAB 3 -->
+        <div class="tab-pane fade" id="likert" role="tabpanel">
+          <div class="mb-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+            <div><h3 class="text-xl font-black tracking-tight">Eixos Analíticos (Likert)</h3><p class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">8 dimensões das percepções docentes.</p></div>
+            <div class="flex gap-2">
+              <button onclick="filterAxes('all')" class="filtro-btn ativo" data-filtro="all">Todos</button>
+              <button onclick="filterAxes('positive')" class="filtro-btn" data-filtro="positive">Alta concordância</button>
+              <button onclick="filterAxes('general')" class="filtro-btn" data-filtro="general">Atenção</button>
+            </div>
+          </div>
+
+          <figure class="figure-card mb-6">
+            <div class="figure-header">
+              <div><span class="figure-numero">Figura 4</span><h4 class="figure-titulo">Panorama comparativo dos 8 eixos</h4><p class="figure-caption">Alta concordância vs. requer atenção.</p></div>
+              <div class="figure-acoes">
+                <button onclick="downloadChart('radarChart','figura-4-radar')" class="btn-acao" aria-label="Baixar PNG"><i class="fa-solid fa-download" aria-hidden="true"></i></button>
+                <button onclick="exportChartCSV('radarChart','figura-4-radar')" class="btn-acao" aria-label="Baixar CSV"><i class="fa-solid fa-table" aria-hidden="true"></i></button>
+              </div>
+            </div>
+            <div class="figure-body"><div class="relative h-96"><canvas id="radarChart" role="img"></canvas></div></div>
+            <footer class="figure-source">Fonte: Dados da pesquisa (2026). Escala Likert de 5 pontos.</footer>
+          </figure>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="axesContainer">
+            <article class="card-custom p-5 border-l-4 border-l-blue-500 axis-card text-blue-600" data-category="positive">
+              <div class="flex justify-between items-start mb-2"><span class="bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 1</span><span class="text-sm font-black text-blue-600 tabular-nums">85% formação</span></div>
+              <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Autoeficácia Tecnológica</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">65% familiaridade com TD; 70% preparados em Álgebra.</p>
+              <button class="text-sm font-bold text-blue-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal1"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
+            </article>
+            <article class="card-custom p-5 border-l-4 border-l-indigo-500 axis-card text-indigo-600" data-category="positive">
+              <div class="flex justify-between items-start mb-2"><span class="bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 2</span><span class="text-sm font-black text-indigo-600 tabular-nums">100% reconhec.</span></div>
+              <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Concepções Pedagógicas</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">100% reconhecem TD na aprendizagem; 55% insegurança.</p>
+              <button class="text-sm font-bold text-indigo-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal2"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
+            </article>
+            <article class="card-custom p-5 border-l-4 border-l-purple-500 axis-card text-purple-600" data-category="general">
+              <div class="flex justify-between items-start mb-2"><span class="bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 3</span><span class="text-sm font-black text-purple-600 tabular-nums">65% básico</span></div>
+              <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Familiaridade com IAG</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">45% não sabem explicar modelos; 80% demandam tempo.</p>
+              <button class="text-sm font-bold text-purple-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-purple-50 dark:hover:bg-purple-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal3"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
+            </article>
+            <article class="card-custom p-5 border-l-4 border-l-emerald-500 axis-card text-emerald-600" data-category="positive">
+              <div class="flex justify-between items-start mb-2"><span class="bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 4</span><span class="text-sm font-black text-emerald-600 tabular-nums">95% planejamento</span></div>
+              <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Potencialidades em Álgebra</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">95% planejamento; 85% personalização; 90% materiais.</p>
+              <button class="text-sm font-bold text-emerald-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal4"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
+            </article>
+            <article class="card-custom p-5 border-l-4 border-l-amber-500 axis-card text-amber-600" data-category="general">
+              <div class="flex justify-between items-start mb-2"><span class="bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 5</span><span class="text-sm font-black text-amber-600 tabular-nums">85% riscos</span></div>
+              <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Limites e Riscos</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">85% conscientes; 45% avaliam mal respostas da IAG.</p>
+              <button class="text-sm font-bold text-amber-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-amber-50 dark:hover:bg-amber-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal5"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
+            </article>
+            <article class="card-custom p-5 border-l-4 border-l-teal-500 axis-card text-teal-600" data-category="positive">
+              <div class="flex justify-between items-start mb-2"><span class="bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXO 6</span><span class="text-sm font-black text-teal-600 tabular-nums">85% sem substituição</span></div>
+              <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Ética e Autonomia</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">85% não veem substituição; 95% preocupados com literacia.</p>
+              <button class="text-sm font-bold text-teal-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-teal-50 dark:hover:bg-teal-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal6"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
+            </article>
+            <article class="card-custom p-5 border-l-4 border-l-cyan-500 axis-card text-cyan-600 md:col-span-2" data-category="positive">
+              <div class="flex justify-between items-start mb-2"><span class="bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 px-2 py-0.5 rounded text-[11px] font-black tracking-wider">EIXOS 7 & 8</span><span class="text-sm font-black text-cyan-600 tabular-nums">100% interesse</span></div>
+              <h4 class="font-bold text-base mb-1.5 text-slate-900 dark:text-white">Práticas e Síntese Atitudinal</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-3 leading-relaxed">100% querem aprender a direcionar a IAG; atitude positiva em 95%.</p>
+              <button class="text-sm font-bold text-cyan-600 w-full py-1.5 border-t border-slate-100 dark:border-slate-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 transition-colors rounded-b-lg" data-bs-toggle="modal" data-bs-target="#axisModal7"><i class="fa-solid fa-book-open me-1" aria-hidden="true"></i> Ver referências</button>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 4 -->
+        <div class="tab-pane fade" id="qualitative" role="tabpanel">
+          <section class="card-custom p-5 mb-6">
+            <h3 class="text-xl font-black mb-4 tracking-tight">Análise Qualitativa (IRaMuTeQ)</h3>
+            <div class="table-responsive">
+              <table class="table align-middle text-base dark:table-dark">
+                <thead class="bg-slate-50 dark:bg-slate-800"><tr><th class="text-xs font-black uppercase tracking-wider">Fundamentação</th><th class="text-xs font-black uppercase tracking-wider">Nota</th></tr></thead>
+                <tbody>
+                  <tr><td class="text-sm text-slate-600 dark:text-slate-400">UNESCO (2025); Brasil (2026b); Kasneci et al. (2023); Santos, Limoni & Souza (2024); Silva Junior & Quartieri (2025)</td><td class="text-sm font-medium">IAG como <strong>assistente didático</strong>.</td></tr>
+                  <tr><td class="text-sm text-slate-600 dark:text-slate-400">Silva & Kampff (2023); Costa & Moraes (2024); Ribeiro, Navarro & Kalinke (2024)</td><td class="text-sm font-medium"><strong>Validação humana</strong> e otimização pedagógica.</td></tr>
+                  <tr><td class="text-sm text-slate-600 dark:text-slate-400">CIEB (2024); Govender (2023); Lima & Castro (2026); Aguirre (2025)</td><td class="text-sm font-medium"><strong>AI Literacy</strong> e engenharia de prompts.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 5 -->
+        <div class="tab-pane fade" id="conclusions" role="tabpanel">
+          <section class="card-custom p-6 mb-6 bg-gradient-to-br from-blue-900 via-blue-800 to-violet-900 text-white border-none">
+            <span class="bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider ring-1 ring-white/30">Produto Educacional 2026</span>
+            <h3 class="text-xl md:text-2xl font-black mt-3 mb-2 tracking-tight">Síntese Geral</h3>
+            <p class="text-slate-200 text-base leading-relaxed max-w-3xl">A IAG já integra a rotina docente em Maracanaú, mas de forma autodidata. Este dashboard é a devolutiva social e pedagógica aos participantes.</p>
+          </section>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+            <section class="card-custom p-5 border-l-4 border-l-emerald-500">
+              <h4 class="font-black mb-3 text-base tracking-tight flex items-center"><i class="fa-solid fa-circle-check text-emerald-600 me-2" aria-hidden="true"></i>Conclusões</h4>
+              <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <li class="flex gap-2"><span class="text-emerald-500 font-black">→</span> IAG presente na prática docente (100%).</li>
+                <li class="flex gap-2"><span class="text-emerald-500 font-black">→</span> Ampliação do repertório metodológico.</li>
+                <li class="flex gap-2"><span class="text-emerald-500 font-black">→</span> Mediação docente insubstituível.</li>
+                <li class="flex gap-2"><span class="text-emerald-500 font-black">→</span> Formação continuada é <em>sine qua non</em>.</li>
+              </ul>
+            </section>
+            <section class="card-custom p-5 border-l-4 border-l-amber-500">
+              <h4 class="font-black mb-3 text-base tracking-tight flex items-center"><i class="fa-solid fa-lightbulb text-amber-500 me-2" aria-hidden="true"></i>Recomendações</h4>
+              <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <li class="flex gap-2"><span class="text-amber-500 font-black">→</span> Capacitação em engenharia de prompts.</li>
+                <li class="flex gap-2"><span class="text-amber-500 font-black">→</span> Diretrizes éticas institucionais.</li>
+                <li class="flex gap-2"><span class="text-amber-500 font-black">→</span> Redes colaborativas entre docentes.</li>
+                <li class="flex gap-2"><span class="text-amber-500 font-black">→</span> Letramento em IA no currículo.</li>
+              </ul>
+            </section>
+          </div>
+
+          <section class="card-custom p-5">
+            <h4 class="font-black mb-3 text-base tracking-tight flex items-center"><i class="fa-solid fa-flask text-cyan-600 me-2" aria-hidden="true"></i>Metodologia</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm text-slate-600 dark:text-slate-300">
+              <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700"><strong class="text-slate-900 dark:text-white block mb-1.5 tracking-tight">Amostra</strong>20 professores do 9º ano EF, por conveniência (universo 38).</div>
+              <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700"><strong class="text-slate-900 dark:text-white block mb-1.5 tracking-tight">Instrumento</strong>Questionário Likert + 2 entrevistas + diário de campo.</div>
+              <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700"><strong class="text-slate-900 dark:text-white block mb-1.5 tracking-tight">Análise</strong>Estatística descritiva + Análise de Conteúdo (Bardin) via IRaMuTeQ.</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ✨ NOVO TAB: LEITURA -->
+        <div class="tab-pane fade" id="reading" role="tabpanel">
+          <div class="mb-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+            <div>
+              <h3 class="text-xl font-black tracking-tight">Leitura Recomendada</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">Trabalhos acadêmicos de referência para a pesquisa.</p>
+            </div>
+            <span class="inline-flex items-center gap-2 bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+              <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> 3 trabalhos
+            </span>
+          </div>
+
+          <div class="card-custom overflow-hidden">
+            <div class="table-responsive">
+              <table class="table align-middle mb-0 reading-table" style="min-width: 820px;">
+                <thead class="bg-slate-50 dark:bg-slate-800">
+                  <tr>
+                    <th class="text-xs font-black uppercase tracking-wider" style="width:30%;">Título</th>
+                    <th class="text-xs font-black uppercase tracking-wider" style="width:14%;">Autor/Ano</th>
+                    <th class="text-xs font-black uppercase tracking-wider" style="width:56%;">Referência</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- 1. Lima & Castro, 2026 -->
+                  <tr class="hover:bg-rose-50/60 dark:hover:bg-rose-950/20 transition-colors">
+                    <td>
+                      <p class="font-bold text-sm text-slate-900 dark:text-white leading-snug mb-1">CONSTRUÇÃO E PRÉ-VALIDAÇÃO PSICOMÉTRICA DE ITENS DE MATEMÁTICA COM INTELIGÊNCIA ARTIFICIAL</p>
+                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed italic">Avaliação Cruzada entre Modelos de Inteligência Artificial sob a Teoria de Resposta ao Item</p>
+                    </td>
+                    <td>
+                      <span class="text-sm font-bold text-rose-700 dark:text-rose-400">Lima; Castro</span>
+                      <span class="text-xs text-slate-500 dark:text-slate-400 block mt-0.5">2026</span>
+                    </td>
+                    <td>
+                      <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        LIMA, Fernando Eder Andrade de; CASTRO, Juscileide Braga de. CONSTRUÇÃO E PRÉ-VALIDAÇÃO PSICOMÉTRICA DE ITENS DE MATEMÁTICA COM INTELIGÊNCIA ARTIFICIAL: Avaliação Cruzada entre Modelos de Inteligência Artificial sob a Teoria de Resposta ao Item. <strong>Revista Docentes</strong>, [S. l.], v. 11, n. 48, p. 79–90, 2026. Disponível em: <a href="https://periodicos.seduc.ce.gov.br/revistadocentes/article/view/2560" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-300 break-all font-semibold">https://periodicos.seduc.ce.gov.br/revistadocentes/article/view/2560</a>. Acesso em: 20 dez. 2026.
+                      </p>
+                    </td>
+                  </tr>
+                  <!-- 2. UNESCO, 2025 -->
+                  <tr class="hover:bg-rose-50/60 dark:hover:bg-rose-950/20 transition-colors border-t border-slate-100 dark:border-slate-800">
+                    <td>
+                      <p class="font-bold text-sm text-slate-900 dark:text-white leading-snug mb-1">Guidance for generative AI in education and research</p>
+                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed italic">Orientações globais para uso responsável de IA na educação</p>
+                    </td>
+                    <td>
+                      <span class="text-sm font-bold text-rose-700 dark:text-rose-400">UNESCO</span>
+                      <span class="text-xs text-slate-500 dark:text-slate-400 block mt-0.5">2025</span>
+                    </td>
+                    <td>
+                      <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        UNESCO. <strong>Guidance for generative AI in education and research</strong>. Paris: UNESCO, 2025. Disponível em: <a href="https://unesdoc.unesco.org/" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-300 break-all font-semibold">https://unesdoc.unesco.org/</a>. Acesso em: 20 dez. 2026.
+                      </p>
+                    </td>
+                  </tr>
+                  <!-- 3. Kasneci et al., 2023 -->
+                  <tr class="hover:bg-rose-50/60 dark:hover:bg-rose-950/20 transition-colors border-t border-slate-100 dark:border-slate-800">
+                    <td>
+                      <p class="font-bold text-sm text-slate-900 dark:text-white leading-snug mb-1">ChatGPT for good? On opportunities and challenges of large language models for education</p>
+                      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed italic">Oportunidades e desafios dos LLMs na educação</p>
+                    </td>
+                    <td>
+                      <span class="text-sm font-bold text-rose-700 dark:text-rose-400">Kasneci et al.</span>
+                      <span class="text-xs text-slate-500 dark:text-slate-400 block mt-0.5">2023</span>
+                    </td>
+                    <td>
+                      <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        KASNECI, E. et al. ChatGPT for good? On opportunities and challenges of large language models for education. <strong>Learning and Individual Differences</strong>, v. 103, p. 102274, 2023. Disponível em: <a href="https://doi.org/10.1016/j.lindif.2023.102274" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline hover:text-blue-800 dark:hover:text-blue-300 break-all font-semibold">https://doi.org/10.1016/j.lindif.2023.102274</a>. Acesso em: 20 dez. 2026.
+                      </p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ✨ REFERÊNCIA DA DISSERTAÇÃO — melhorada com download -->
+    <div class="px-4 md:px-6 pb-6 max-w-7xl mx-auto w-full no-print">
+      <div class="bg-gradient-to-br from-blue-50 via-white to-violet-50 dark:from-blue-950/50 dark:via-slate-900 dark:to-violet-950/50 border border-blue-200/60 dark:border-blue-900/40 p-5 md:p-6 rounded-2xl shadow-sm">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="flex gap-4 flex-1 min-w-0">
+            <div class="p-3 rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shrink-0 shadow-md h-fit ring-1 ring-white/20">
+              <i class="fa-solid fa-book-bookmark text-lg" aria-hidden="true"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-black text-blue-700 dark:text-blue-400 uppercase tracking-wider mb-2">Referência da Dissertação</p>
+              <p class="text-sm md:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                LIMA, F. E. A. de. <em class="font-semibold text-slate-900 dark:text-white">Práticas pedagógicas no ensino de álgebra no 9º ano: uma análise dos desafios e potenciais da IAG</em>. 2026. 115 f. Dissertação (Mestrado em Ensino de Ciências e Matemática) — IFCE, Fortaleza, 2026. Orientadora: Profa. Dra. Juscileide Braga de Castro.
+              </p>
+            </div>
+          </div>
+          <!-- 🔗 SUBSTITUIR: troque o href abaixo pelo link original da dissertação -->
+          <a href="#LINK_ORIGINAL_DISSERTACAO" download="dissertacao-IAG-2026.pdf" class="toolbar-btn ativo shrink-0" aria-label="Baixar dissertação em PDF" title="Substitua o href pelo link original da dissertação">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Baixar PDF</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-4 px-6 text-center text-sm text-slate-500 dark:text-slate-400 no-print mt-auto">
+      <p>&copy; 2026 — Mestrado · Ensino de Matemática & IAG · Maracanaú, CE · <span class="font-mono">v3.3</span></p>
+    </footer>
+  </main>
+</div>
+
+<!-- MODAIS -->
+<div class="modal fade" id="axisModal1" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content border-0 rounded-2xl dark:bg-slate-900 dark:text-slate-100"><div class="modal-header border-0 pb-0"><h5 class="modal-title font-black tracking-tight">Eixo 1 · Autoeficácia</h5><button type="button" class="btn-close dark:btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body pt-3"><p class="text-base mb-3">Avalia segurança e preparo docente para ensino de Álgebra mediado por TD.</p><div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl text-sm"><strong>Referências:</strong> Castro (2024); Costa &amp; Moraes (2024); Silva &amp; Kampff (2023).</div></div></div></div></div>
+<div class="modal fade" id="axisModal2" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content border-0 rounded-2xl dark:bg-slate-900 dark:text-slate-100"><div class="modal-header border-0 pb-0"><h5 class="modal-title font-black tracking-tight">Eixo 2 · Concepções</h5><button type="button" class="btn-close dark:btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body pt-3"><p class="text-base mb-3">Percepção sobre contribuição das TD no ensino intencional.</p><div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl text-sm"><strong>Referências:</strong> Jordane et al. (2025); Mishra &amp; Koehler (2006); Shulman (1986).</div></div></div></div></div>
+<div class="modal fade" id="axisModal3" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content border-0 rounded-2xl dark:bg-slate-900 dark:text-slate-100"><div class="modal-header border-0 pb-0"><h5 class="modal-title font-black tracking-tight">Eixo 3 · Familiaridade</h5><button type="button" class="btn-close dark:btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body pt-3"><p class="text-base mb-3">Conhecimento técnico sobre modelos generativos.</p><div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl text-sm"><strong>Referências:</strong> Brasil (2026b); Kasneci et al. (2023); Sousa et al. (2025).</div></div></div></div></div>
+<div class="modal fade" id="axisModal4" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content border-0 rounded-2xl dark:bg-slate-900 dark:text-slate-100"><div class="modal-header border-0 pb-0"><h5 class="modal-title font-black tracking-tight">Eixo 4 · Potencialidades</h5><button type="button" class="btn-close dark:btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body pt-3"><p class="text-base mb-3">Papel assistencial no planejamento e personalização.</p><div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl text-sm"><strong>Referências:</strong> Santos, Sales &amp; Ottoni (2025); Silva Junior &amp; Quartieri (2025).</div></div></div></div></div>
+<div class="modal fade" id="axisModal5" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content border-0 rounded-2xl dark:bg-slate-900 dark:text-slate-100"><div class="modal-header border-0 pb-0"><h5 class="modal-title font-black tracking-tight">Eixo 5 · Riscos</h5><button type="button" class="btn-close dark:btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body pt-3"><p class="text-base mb-3">Consciência sobre plágio, alucinações e aceitação acrítica.</p><div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl text-sm"><strong>Referências:</strong> Frieder et al. (2023); Wardat et al. (2023).</div></div></div></div></div>
+<div class="modal fade" id="axisModal6" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content border-0 rounded-2xl dark:bg-slate-900 dark:text-slate-100"><div class="modal-header border-0 pb-0"><h5 class="modal-title font-black tracking-tight">Eixo 6 · Ética</h5><button type="button" class="btn-close dark:btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body pt-3"><p class="text-base mb-3">Letramento em IA nas dimensões ética, técnica e crítica.</p><div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl text-sm"><strong>Referências:</strong> Correia et al. (2025); UNESCO (2025).</div></div></div></div></div>
+<div class="modal fade" id="axisModal7" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content border-0 rounded-2xl dark:bg-slate-900 dark:text-slate-100"><div class="modal-header border-0 pb-0"><h5 class="modal-title font-black tracking-tight">Eixos 7 & 8 · Práticas</h5><button type="button" class="btn-close dark:btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body pt-3"><p class="text-base mb-3">Interesse em formação e atitude positiva frente à IAG.</p><div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl text-sm"><strong>Referências:</strong> Borba &amp; Balbino Junior (2023); Machado, David &amp; Souza (2025).</div></div></div></div></div>
+
+<div class="modal fade" id="librasModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 rounded-2xl dark:bg-slate-900 dark:text-slate-100"><div class="modal-header border-0 pb-0"><h5 class="modal-title font-black tracking-tight flex items-center"><i class="fa-solid fa-hands-asl-interpreting text-blue-600 me-2" aria-hidden="true"></i> Glossário Libras</h5><button type="button" class="btn-close dark:btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body pt-3 space-y-3"><div class="p-3 bg-blue-50 dark:bg-blue-950/60 rounded-xl"><label for="librasTermSelect" class="block text-sm font-bold mb-1.5">Termo:</label><select id="librasTermSelect" class="form-select form-select-sm dark:bg-slate-800 dark:border-slate-700" onchange="updateLibrasDescription()"><option value="iag">IAG</option><option value="algebra">Álgebra</option><option value="professor">Professor</option><option value="aluno">Aluno</option><option value="mediacao">Mediação</option></select></div><div id="librasDescription" class="p-3 bg-slate-100 dark:bg-slate-800 rounded-xl text-sm leading-relaxed" aria-live="polite"></div></div></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+Chart.register(ChartDataLabels);
+const charts = {};
+
+/* ============ Landing ↔ Dashboard ============ */
+function entrarDashboard() {
+  document.getElementById('landingScreen').style.display = 'none';
+  const app = document.getElementById('dashboardApp');
+  app.classList.remove('hidden');
+  app.classList.add('flex');
+  window.scrollTo(0, 0);
+  setTimeout(() => Object.values(charts).forEach(c => c && c.resize()), 120);
+}
+function voltarLanding() {
+  document.getElementById('dashboardApp').classList.add('hidden');
+  document.getElementById('dashboardApp').classList.remove('flex');
+  document.getElementById('landingScreen').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+/* ============ Tema ============ */
+function corTexto() { return document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'; }
+function corGrade() { return document.documentElement.classList.contains('dark') ? 'rgba(148,163,184,.15)' : 'rgba(148,163,184,.25)'; }
+function toggleSidebar() {
+  const s = document.getElementById('sidebar'); const i = document.getElementById('sidebarToggleIcon');
+  s.classList.toggle('collapsed');
+  i.classList.toggle('fa-angles-left'); i.classList.toggle('fa-angles-right');
+}
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  const icon = document.getElementById('themeIcon');
+  const isDark = document.documentElement.classList.contains('dark');
+  icon.classList.toggle('fa-moon', !isDark); icon.classList.toggle('fa-sun', isDark);
+  atualizarCoresGraficos();
+}
+function toggleAltoContraste() {
+  document.body.classList.toggle('alto-contraste');
+  const btn = document.getElementById('btnContraste');
+  const on = document.body.classList.contains('alto-contraste');
+  btn.classList.toggle('ativo', on); btn.setAttribute('aria-pressed', on);
+}
+function toggleModoLeitura() {
+  document.body.classList.toggle('modo-leitura');
+  const btn = document.getElementById('btnLeitura');
+  const on = document.body.classList.contains('modo-leitura');
+  btn.classList.toggle('ativo', on); btn.setAttribute('aria-pressed', on);
+}
+function setFontSize(size) {
+  /* ✨ Atualizado para refletir a nova base tipográfica */
+  const map = { sm: '0.98rem', md: '1.08rem', lg: '1.28rem' };
+  document.documentElement.style.setProperty('--fonte-corpo', map[size] || '1.08rem');
+}
+let falando = false;
+function lerEmVozAlta() {
+  const btn = document.getElementById('btnTTS');
+  if (falando) { window.speechSynthesis.cancel(); falando = false; btn.classList.remove('ativo'); return; }
+  const t = document.querySelector('.tab-pane.active'); if (!t) return;
+  const u = new SpeechSynthesisUtterance(t.innerText.replace(/\s+/g, ' ').slice(0, 4000));
+  u.lang = 'pt-BR'; u.rate = 1.05;
+  u.onend = () => { falando = false; btn.classList.remove('ativo'); };
+  window.speechSynthesis.speak(u); falando = true; btn.classList.add('ativo');
+}
+function updateLibrasDescription() {
+  const v = document.getElementById('librasTermSelect').value;
+  const d = { iag: '<strong>IAG:</strong> "Tecnologia" + "Inteligência" + "Criar".', algebra: '<strong>Álgebra:</strong> mãos simulando variáveis (X, Y).', professor: '<strong>Professor:</strong> "Ensinar/Conhecimento" à frente.', aluno: '<strong>Aluno:</strong> "Aprender/Receber" para si.', mediacao: '<strong>Mediação:</strong> mãos em ponte entre dois pontos.' };
+  document.getElementById('librasDescription').innerHTML = d[v] || '';
+}
+
+/* ============ Downloads ============ */
+function downloadChart(id, name) {
+  const s = document.getElementById(id); if (!s) return;
+  const t = document.createElement('canvas'); t.width = s.width; t.height = s.height;
+  const c = t.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, t.width, t.height); c.drawImage(s, 0, 0);
+  const a = document.createElement('a'); a.download = name + '.png'; a.href = t.toDataURL('image/png', 1.0);
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function exportChartCSV(id, name) {
+  const ch = charts[id]; if (!ch) return;
+  const { labels, datasets } = ch.data;
+  let csv = 'Categoria,' + datasets.map(d => `"${d.label || 'Valor'}"`).join(',') + '\n';
+  labels.forEach((l, i) => { csv += `"${l}",` + datasets.map(d => d.data[i]).join(',') + '\n'; });
+  const b = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a'); a.download = name + '.csv'; a.href = URL.createObjectURL(b);
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function filterAxes(cat) {
+  document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('ativo'));
+  const btn = document.querySelector(`[data-filtro="${cat}"]`); if (btn) btn.classList.add('ativo');
+  document.querySelectorAll('.axis-card').forEach(c => { c.style.display = (cat === 'all' || c.dataset.category === cat) ? 'block' : 'none'; });
+}
+
+/* ============ ✨ Highlight de percentuais ============ */
+function applyPctHighlight() {
+  if (document.body.dataset.pctApplied) return;
+  document.body.dataset.pctApplied = '1';
+
+  const root = document.getElementById('dashboardApp');
+  if (!root) return;
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const p = node.parentElement;
+      if (!p) return NodeFilter.FILTER_REJECT;
+      const tag = p.tagName;
+      if (['SCRIPT','STYLE','CANVAS','SELECT','OPTION','TEXTAREA'].includes(tag)) return NodeFilter.FILTER_REJECT;
+      if (p.classList.contains('pct')) return NodeFilter.FILTER_REJECT;
+      if (p.closest('.pct')) return NodeFilter.FILTER_REJECT;
+      if (p.closest('.kpi-card')) return NodeFilter.FILTER_REJECT;
+      if (p.closest('.figure-body')) return NodeFilter.FILTER_REJECT;
+      if (p.closest('.figure-numero')) return NodeFilter.FILTER_REJECT;
+      if (p.classList.contains('tabular-nums')) return NodeFilter.FILTER_REJECT;
+      if (!/\d+(?:[.,]\d+)?%/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+
+  nodes.forEach(node => {
+    const text = node.nodeValue;
+    const parts = text.split(/(\d+(?:[.,]\d+)?%)/g);
+    const frag = document.createDocumentFragment();
+    parts.forEach(part => {
+      if (!part) return;
+      if (/^\d+(?:[.,]\d+)?%$/.test(part)) {
+        const span = document.createElement('span');
+        span.className = 'pct';
+        span.textContent = part;
+        frag.appendChild(span);
+      } else {
+        frag.appendChild(document.createTextNode(part));
+      }
+    });
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+
+/* ============ Charts init ============ */
+document.addEventListener('DOMContentLoaded', function () {
+  const txt = corTexto(), grid = corGrade();
+
+  Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+  Chart.defaults.font.weight = '600';
+
+  /* ✨ FIGURA 1 — agora STACKED BAR 100% horizontal */
+  charts.sampleChart = new Chart(document.getElementById('sampleChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Composição da amostra (n=20)'],
+      datasets: [
+        { label: 'Efetivos (M)',    data: [15], backgroundColor: '#1d4ed8', borderWidth: 0, barThickness: 78 },
+        { label: 'Efetivos (F)',    data: [10], backgroundColor: '#60a5fa', borderWidth: 0, barThickness: 78 },
+        { label: 'Temporários (M)', data: [45], backgroundColor: '#047857', borderWidth: 0, barThickness: 78 },
+        { label: 'Temporários (F)', data: [30], backgroundColor: '#34d399', borderWidth: 0, barThickness: 78 }
+      ]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: {
+          stacked: true, max: 100, beginAtZero: true,
+          grid: { color: grid },
+          ticks: { color: txt, callback: v => v + '%' }
+        },
+        y: {
+          stacked: true,
+          grid: { display: false },
+          ticks: { color: txt, font: { weight: '700' } }
+        }
+      },
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { color: txt, padding: 14, boxWidth: 12, font: { size: 11, weight: '600' } }
+        },
+        datalabels: {
+          color: '#fff',
+          font: { weight: 'bold', size: 12 },
+          formatter: (v) => v > 0 ? v + '%' : '',
+          display: (ctx) => ctx.dataset.data[ctx.dataIndex] >= 10,
+          anchor: 'center',
+          align: 'center',
+          clamp: true,
+          clip: false
+        }
+      }
+    }
+  });
+
+  /* ✨ FIGURA 2 — labels completos */
+  charts.generalStatsChart = new Chart(document.getElementById('generalStatsChart'), {
+    type: 'bar',
+    data: {
+      labels: [
+        'Masculino',
+        'Acima de 50 anos',
+        'Possuem Especialização',
+        'Temporário',
+        'Não receberam formação sobre IAG',
+        'Uso diário de IAG'
+      ],
+      datasets: [{
+        label: '%',
+        data: [75, 55, 85, 75, 75, 100],
+        backgroundColor: ['#4f46e5','#6366f1','#818cf8','#a5b4fc','#c7d2fe','#e0e7ff'],
+        borderRadius: 8,
+        barThickness: 22
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { beginAtZero: true, max: 110, grid: { color: grid }, ticks: { color: txt, callback: v => v + '%' } },
+        y: { grid: { display: false }, ticks: { color: txt, font: { weight: '600', size: 11 } } }
+      },
+      plugins: {
+        legend: { display: false },
+        datalabels: {
+          anchor: 'end', align: 'right', color: '#4f46e5',
+          font: { weight: 'bold', size: 12 },
+          formatter: v => v + '%'
+        }
+      }
+    }
+  });
+
+  /* FIGURA 3 */
+  charts.toolsChart = new Chart(document.getElementById('toolsChart'), {
+    type: 'bar',
+    data: {
+      labels: ['ChatGPT + Gemini','ChatGPT só','ChatGPT + Gemini + DeepSeek'],
+      datasets: [{
+        label: '%',
+        data: [45,25,10],
+        backgroundColor: ['#7c3aed','#a78bfa','#c4b5fd'],
+        borderRadius: 8,
+        barThickness: 28
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { beginAtZero: true, max: 60, grid: { color: grid }, ticks: { color: txt, callback: v => v + '%' } },
+        y: { grid: { display: false }, ticks: { color: txt, font: { weight: '600' } } }
+      },
+      plugins: {
+        legend: { display: false },
+        datalabels: {
+          anchor: 'end', align: 'right', color: '#7c3aed',
+          font: { weight: 'bold', size: 12 },
+          formatter: v => v + '%'
+        }
+      }
+    }
+  });
+
+  /* FIGURA 4 */
+  charts.radarChart = new Chart(document.getElementById('radarChart'), {
+    type: 'radar',
+    data: {
+      labels: ['E1 Autoef.','E2 Concep.','E3 Famil.','E4 Potenc.','E5 Riscos','E6 Ética','E7 Prát.','E8 Atit.'],
+      datasets: [
+        { label: 'Alta concordância (%)', data: [65,90,65,95,85,85,100,95], backgroundColor: 'rgba(37,99,235,.18)', borderColor: '#2563eb', borderWidth: 2.5, pointBackgroundColor: '#2563eb', pointBorderColor: '#fff', pointRadius: 5, pointHoverRadius: 7 },
+        { label: 'Requer atenção (%)', data: [55,55,45,15,45,15,0,5], backgroundColor: 'rgba(245,158,11,.15)', borderColor: '#f59e0b', borderWidth: 2, borderDash: [5,4], pointBackgroundColor: '#f59e0b', pointBorderColor: '#fff', pointRadius: 4, pointHoverRadius: 6 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        r: {
+          beginAtZero: true, max: 100,
+          ticks: { stepSize: 20, color: txt, backdropColor: 'transparent', font: { size: 10 } },
+          grid: { color: grid }, angleLines: { color: grid },
+          pointLabels: { color: txt, font: { size: 11, weight: '600' } }
+        }
+      },
+      plugins: {
+        legend: { position: 'bottom', labels: { color: txt, padding: 14, boxWidth: 12, font: { size: 11, weight: '600' } } },
+        datalabels: { display: false }
+      }
+    }
+  });
+
+  /* ✨ Aplicar highlight de percentuais após charts */
+  setTimeout(applyPctHighlight, 200);
+});
+
+function atualizarCoresGraficos() {
+  const txt = corTexto(), grid = corGrade();
+  Object.values(charts).forEach(ch => {
+    if (!ch || !ch.options) return;
+    if (ch.options.scales) Object.values(ch.options.scales).forEach(s => {
+      if (s.ticks) s.ticks.color = txt;
+      if (s.grid && s.grid.color) s.grid.color = grid;
+      if (s.pointLabels) s.pointLabels.color = txt;
+      if (s.angleLines && s.angleLines.color) s.angleLines.color = grid;
+    });
+    if (ch.options.plugins?.legend?.labels) ch.options.plugins.legend.labels.color = txt;
+    ch.update('none');
+  });
+}
+
+/* =============================================================== */
+/* ============ PDF TIPO FOLDER/INFOGRAFICO ====================== */
+/* =============================================================== */
+function generateExecutivePDF() {
+  const btn = document.getElementById('exportPdfBtn');
+  const original = btn.innerHTML;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Gerando...</span>';
+
+  const tabs = document.querySelectorAll('.tab-pane');
+  const snapshot = Array.from(tabs).map(t => ({
+    el: t,
+    hasActive: t.classList.contains('active'),
+    hasShow: t.classList.contains('show'),
+    inline: t.getAttribute('style') || ''
+  }));
+
+  tabs.forEach(t => {
+    t.classList.add('active', 'show');
+    t.style.cssText = 'position:fixed;top:0;left:-9999px;width:1200px;opacity:0;pointer-events:none;z-index:-1;display:block !important;';
+  });
+
+  setTimeout(() => {
+    Object.values(charts).forEach(c => c && c.resize());
+
+    setTimeout(() => {
+      const figs = {
+        sample: document.getElementById('sampleChart').toDataURL('image/png', 1.0),
+        stats:  document.getElementById('generalStatsChart').toDataURL('image/png', 1.0),
+        tools:  document.getElementById('toolsChart').toDataURL('image/png', 1.0),
+        radar:  document.getElementById('radarChart').toDataURL('image/png', 1.0)
+      };
+
+      snapshot.forEach(s => {
+        if (!s.hasActive) s.el.classList.remove('active');
+        if (!s.hasShow) s.el.classList.remove('show');
+        s.el.setAttribute('style', s.inline);
+      });
+
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'padding:16px;font-family:Arial,Helvetica,sans-serif;color:#1e293b;background:#fff;font-size:9.5pt;line-height:1.4;width:100%;';
+
+      wrap.innerHTML = `
+        <table width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#1e40af 0%,#4338ca 100%);border-radius:10px;margin-bottom:10px;page-break-inside:avoid;">
+          <tr>
+            <td style="padding:16px 20px;color:#fff;">
+              <div style="font-size:7.5pt;text-transform:uppercase;letter-spacing:.12em;opacity:.9;font-weight:bold;">IFCE · Mestrado em Ensino de Ciências e Matemática</div>
+              <div style="font-size:15pt;font-weight:900;margin:4px 0;">Relatório Executivo — IAG no Ensino de Álgebra</div>
+              <div style="font-size:8.5pt;opacity:.9;">Fernando Eder Andrade de Lima · Orientadora: Profa. Dra. Juscileide Braga de Castro · Maracanaú/CE · 2026</div>
+            </td>
+          </tr>
+        </table>
+
+        <table width="100%" cellpadding="4" cellspacing="4" style="margin-bottom:10px;page-break-inside:avoid;">
+          <tr>
+            <td width="25%" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;border-radius:8px;padding:10px;text-align:center;vertical-align:top;">
+              <div style="font-size:7pt;text-transform:uppercase;font-weight:bold;opacity:.9;">Amostra</div>
+              <div style="font-size:16pt;font-weight:900;line-height:1;margin:3px 0;">20/38</div>
+              <div style="font-size:7pt;opacity:.9;">52,6% resposta</div>
+            </td>
+            <td width="25%" style="background:linear-gradient(135deg,#047857,#10b981);color:#fff;border-radius:8px;padding:10px;text-align:center;vertical-align:top;">
+              <div style="font-size:7pt;text-transform:uppercase;font-weight:bold;opacity:.9;">Uso IAG</div>
+              <div style="font-size:16pt;font-weight:900;line-height:1;margin:3px 0;">100%</div>
+              <div style="font-size:7pt;opacity:.9;">Universal</div>
+            </td>
+            <td width="25%" style="background:linear-gradient(135deg,#6d28d9,#8b5cf6);color:#fff;border-radius:8px;padding:10px;text-align:center;vertical-align:top;">
+              <div style="font-size:7pt;text-transform:uppercase;font-weight:bold;opacity:.9;">Qualificação</div>
+              <div style="font-size:16pt;font-weight:900;line-height:1;margin:3px 0;">85%</div>
+              <div style="font-size:7pt;opacity:.9;">Especialização</div>
+            </td>
+            <td width="25%" style="background:linear-gradient(135deg,#b45309,#f59e0b);color:#fff;border-radius:8px;padding:10px;text-align:center;vertical-align:top;">
+              <div style="font-size:7pt;text-transform:uppercase;font-weight:bold;opacity:.9;">Lacuna</div>
+              <div style="font-size:16pt;font-weight:900;line-height:1;margin:3px 0;">75%</div>
+              <div style="font-size:7pt;opacity:.9;">Sem formação IAG</div>
+            </td>
+          </tr>
+        </table>
+
+        <h2 style="font-size:11pt;color:#1e40af;border-left:4px solid #1e40af;padding:3px 0 3px 9px;margin:12px 0 6px;page-break-inside:avoid;font-weight:900;">1. Resumo Executivo</h2>
+        <p style="font-size:9pt;text-align:justify;margin:0 0 5px;">A pesquisa investigou as percepções de <strong>20 professores</strong> do 9º ano EF de Maracanaú/CE (52,6% de um universo de 38) sobre o uso da <strong>Inteligência Artificial Generativa (IAG)</strong> no ensino de Álgebra. Dados coletados entre 2025 e 2026 via questionário online, entrevistas semiestruturadas e diário de campo.</p>
+        <p style="font-size:9pt;text-align:justify;margin:0 0 6px;">Os resultados evidenciam que <strong>100% já utilizam IAG</strong> profissionalmente, mas <strong>75% não receberam formação específica</strong>. A IAG é concebida como <strong>"copiloto pedagógico"</strong> — apoio à mediação, nunca substituta — sendo valorizada para planejamento (95%), personalização (85%) e materiais didáticos (90%).</p>
+
+        <h2 style="font-size:11pt;color:#1e40af;border-left:4px solid #1e40af;padding:3px 0 3px 9px;margin:12px 0 6px;page-break-inside:avoid;font-weight:900;">2. Metodologia</h2>
+        <table width="100%" cellpadding="4" cellspacing="0" style="font-size:8.5pt;border:1px solid #cbd5e1;margin-bottom:8px;page-break-inside:avoid;">
+          <tr><td style="width:22%;background:#f1f5f9;font-weight:bold;border:1px solid #cbd5e1;">Delineamento</td><td style="border:1px solid #cbd5e1;">Pesquisa mista (quanti-qualitativa), exploratória e descritiva.</td></tr>
+          <tr><td style="background:#f1f5f9;font-weight:bold;border:1px solid #cbd5e1;">Amostra</td><td style="border:1px solid #cbd5e1;">20 professores do 9º ano EF, por conveniência (universo 38).</td></tr>
+          <tr><td style="background:#f1f5f9;font-weight:bold;border:1px solid #cbd5e1;">Instrumentos</td><td style="border:1px solid #cbd5e1;">Questionário Likert 5 pontos + 2 entrevistas semiestruturadas + diário de campo.</td></tr>
+          <tr><td style="background:#f1f5f9;font-weight:bold;border:1px solid #cbd5e1;">Análise</td><td style="border:1px solid #cbd5e1;">Estatística descritiva + Análise de Conteúdo (Bardin, 2011) com IRaMuTeQ.</td></tr>
+        </table>
+
+        <h2 style="font-size:11pt;color:#1e40af;border-left:4px solid #1e40af;padding:3px 0 3px 9px;margin:12px 0 6px;page-break-inside:avoid;font-weight:900;">3. Perfil da Amostra e Estatísticas</h2>
+        <table width="100%" cellpadding="4" cellspacing="4" style="page-break-inside:avoid;">
+          <tr>
+            <td width="50%" style="vertical-align:top;text-align:center;page-break-inside:avoid;">
+              <img src="${figs.sample}" style="max-width:100%;max-height:150px;border:1px solid #e2e8f0;border-radius:6px;"/>
+              <div style="font-size:7.5pt;color:#64748b;margin-top:3px;"><strong>Figura 1.</strong> Distribuição da amostra (barras 100%). Fonte: Dados da pesquisa (2026).</div>
+            </td>
+            <td width="50%" style="vertical-align:top;text-align:center;page-break-inside:avoid;">
+              <img src="${figs.stats}" style="max-width:100%;max-height:150px;border:1px solid #e2e8f0;border-radius:6px;"/>
+              <div style="font-size:7.5pt;color:#64748b;margin-top:3px;"><strong>Figura 2.</strong> Estatísticas gerais. Fonte: Dados da pesquisa (2026).</div>
+            </td>
+          </tr>
+        </table>
+        <table width="100%" cellpadding="4" style="font-size:8.5pt;margin:6px 0 8px;page-break-inside:avoid;">
+          <tr>
+            <td width="50%" style="vertical-align:top;padding-right:4px;">
+              <div style="background:#f8fafc;padding:8px;border-radius:6px;border-left:3px solid #2563eb;">
+                <strong style="color:#1e40af;">Perfil:</strong> 75% masculino · 55% acima de 50 anos · 75% temporários · 85% especialistas · 75% sem formação em IAG.
+              </div>
+            </td>
+            <td width="50%" style="vertical-align:top;padding-left:4px;">
+              <div style="background:#f8fafc;padding:8px;border-radius:6px;border-left:3px solid #059669;">
+                <strong style="color:#047857;">Infraestrutura:</strong> 70% banda larga · 50% uso simultâneo casa/escola · 15% acesso direto a notebook/tablet.
+              </div>
+            </td>
+          </tr>
+        </table>
+
+        <h2 style="font-size:11pt;color:#1e40af;border-left:4px solid #1e40af;padding:3px 0 3px 9px;margin:12px 0 6px;page-break-inside:avoid;font-weight:900;">4. Ferramentas de IAG Utilizadas</h2>
+        <table width="100%" cellpadding="4" style="page-break-inside:avoid;">
+          <tr>
+            <td width="55%" style="vertical-align:middle;text-align:center;page-break-inside:avoid;">
+              <img src="${figs.tools}" style="max-width:100%;max-height:150px;border:1px solid #e2e8f0;border-radius:6px;"/>
+              <div style="font-size:7.5pt;color:#64748b;margin-top:3px;"><strong>Figura 3.</strong> Ferramentas mais utilizadas. Fonte: Dados da pesquisa (2026).</div>
+            </td>
+            <td width="45%" style="vertical-align:middle;padding-left:8px;font-size:8.5pt;">
+              <ul style="padding-left:14px;margin:0;line-height:1.7;">
+                <li><strong>45%</strong> usam ChatGPT + Gemini combinados;</li>
+                <li><strong>25%</strong> usam apenas ChatGPT;</li>
+                <li><strong>10%</strong> combinam ChatGPT + Gemini + DeepSeek.</li>
+              </ul>
+              <p style="font-size:8pt;color:#64748b;margin:6px 0 0;font-style:italic;">A variedade sugere busca por complementaridade de recursos.</p>
+            </td>
+          </tr>
+        </table>
+
+        <h2 style="font-size:11pt;color:#1e40af;border-left:4px solid #1e40af;padding:3px 0 3px 9px;margin:12px 0 6px;page-break-inside:avoid;font-weight:900;">5. Eixos Analíticos (Likert)</h2>
+        <table width="100%" cellpadding="4" style="page-break-inside:avoid;">
+          <tr>
+            <td width="55%" style="vertical-align:middle;text-align:center;page-break-inside:avoid;">
+              <img src="${figs.radar}" style="max-width:100%;max-height:200px;border:1px solid #e2e8f0;border-radius:6px;"/>
+              <div style="font-size:7.5pt;color:#64748b;margin-top:3px;"><strong>Figura 4.</strong> Panorama dos 8 eixos. Fonte: Dados da pesquisa (2026).</div>
+            </td>
+            <td width="45%" style="vertical-align:top;padding-left:8px;font-size:8pt;line-height:1.55;">
+              <strong style="color:#1e40af;">Síntese:</strong>
+              <ul style="padding-left:14px;margin:3px 0 0;">
+                <li><strong>E1</strong> Autoeficácia: 65%</li>
+                <li><strong>E2</strong> Concepções: 100%</li>
+                <li><strong>E3</strong> Familiaridade: 65%</li>
+                <li><strong>E4</strong> Potencialidades: 95%</li>
+                <li><strong>E5</strong> Riscos: 85%</li>
+                <li><strong>E6</strong> Ética: 85%</li>
+                <li><strong>E7</strong> Práticas: 100%</li>
+                <li><strong>E8</strong> Atitude: 95%</li>
+              </ul>
+            </td>
+          </tr>
+        </table>
+
+        <h2 style="font-size:11pt;color:#1e40af;border-left:4px solid #1e40af;padding:3px 0 3px 9px;margin:12px 0 6px;page-break-inside:avoid;font-weight:900;">6. Síntese Qualitativa (IRaMuTeQ)</h2>
+        <table width="100%" cellpadding="5" cellspacing="0" style="font-size:8pt;border:1px solid #cbd5e1;page-break-inside:avoid;">
+          <tr style="background:#1e40af;color:#fff;">
+            <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;width:32%;">Categoria</th>
+            <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;width:38%;">Achado</th>
+            <th style="padding:6px;border:1px solid #cbd5e1;text-align:left;width:30%;">Referências</th>
+          </tr>
+          <tr>
+            <td style="padding:6px;border:1px solid #cbd5e1;"><strong>Papel de Assistente</strong></td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">IAG como copiloto pedagógico, não substituta docente.</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">UNESCO (2025); Brasil (2026b); Kasneci et al. (2023)</td>
+          </tr>
+          <tr>
+            <td style="padding:6px;border:1px solid #cbd5e1;"><strong>Validação Humana</strong></td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">Curadoria e validação das respostas geradas.</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">Silva &amp; Kampff (2023); Costa &amp; Moraes (2024)</td>
+          </tr>
+          <tr>
+            <td style="padding:6px;border:1px solid #cbd5e1;"><strong>AI Literacy</strong></td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">Letramento em IA e engenharia de prompts.</td>
+            <td style="padding:6px;border:1px solid #cbd5e1;">CIEB (2024); Govender (2023); Lima &amp; Castro (2026)</td>
+          </tr>
+        </table>
+
+        <h2 style="font-size:11pt;color:#1e40af;border-left:4px solid #1e40af;padding:3px 0 3px 9px;margin:12px 0 6px;page-break-inside:avoid;font-weight:900;">7. Conclusões e Recomendações</h2>
+        <table width="100%" cellpadding="6" cellspacing="6" style="page-break-inside:avoid;">
+          <tr>
+            <td width="50%" style="vertical-align:top;background:#ecfdf5;border-left:3px solid #059669;padding:8px;font-size:8.5pt;">
+              <strong style="color:#047857;">Conclusões</strong>
+              <ul style="padding-left:14px;margin:4px 0 0;line-height:1.6;">
+                <li>IAG presente na prática docente (100%).</li>
+                <li>Ampliação do repertório em Álgebra.</li>
+                <li>Mediação docente insubstituível.</li>
+                <li>Formação continuada é <em>sine qua non</em>.</li>
+              </ul>
+            </td>
+            <td width="50%" style="vertical-align:top;background:#fef3c7;border-left:3px solid #d97706;padding:8px;font-size:8.5pt;">
+              <strong style="color:#b45309;">Recomendações</strong>
+              <ul style="padding-left:14px;margin:4px 0 0;line-height:1.6;">
+                <li>Capacitação em engenharia de prompts.</li>
+                <li>Diretrizes éticas institucionais.</li>
+                <li>Redes colaborativas efetivos/temporários.</li>
+                <li>Letramento em IA no currículo.</li>
+              </ul>
+            </td>
+          </tr>
+        </table>
+
+        <h2 style="font-size:11pt;color:#1e40af;border-left:4px solid #1e40af;padding:3px 0 3px 9px;margin:12px 0 6px;page-break-inside:avoid;font-weight:900;">8. Referências (ABNT)</h2>
+        <table width="100%" cellpadding="3" style="font-size:7.2pt;line-height:1.45;">
+          <tr>
+            <td width="50%" style="vertical-align:top;padding-right:5px;">
+              AGUIRRE, J. <em>Letramento em IA na educação básica</em>. São Paulo: Cortez, 2025.<br><br>
+              BARDIN, L. <em>Análise de conteúdo</em>. São Paulo: Edições 70, 2011.<br><br>
+              BORBA, M. C.; BALBINO JUNIOR, A. A. TD e educação matemática. <em>Zetetiké</em>, v. 31, 2023.<br><br>
+              BRASIL. MEC. <em>Diretrizes nacionais para o uso de IA na Educação Básica</em>. Brasília, 2026b.<br><br>
+              CASTRO, J. B. de. Formação docente e TD. <em>Educ. &amp; Soc.</em>, v. 45, 2024.<br><br>
+              CIEB. <em>Letramento em IA: referencial</em>. São Paulo, 2024.<br><br>
+              CORREIA, P. R. M. et al. Ética e IAG na educação. <em>Educ. Pesq.</em>, v. 51, 2025.<br><br>
+              COSTA, F. A.; MORAES, R. A. Desafios da integração de TD. <em>Cad. Pesq.</em>, v. 54, 2024.<br><br>
+              FRIEDER, S. et al. Mathematical capabilities of ChatGPT. <em>arXiv</em>, 2301.13867, 2023.<br><br>
+              GOVENDER, I. IA na formação de professores. <em>Rev. Int. Form. Prof.</em>, v. 8, 2023.<br><br>
+              KASNECI, E. et al. ChatGPT for good? <em>Learn. Indiv. Differ.</em>, v. 103, 2023.
+            </td>
+            <td width="50%" style="vertical-align:top;padding-left:5px;">
+              LIMA, F. E. A. de; CASTRO, J. B. de. <em>Práticas pedagógicas no ensino de álgebra no 9º ano: uma análise dos desafios e potenciais da IAG</em>. 2026. 115 f. Dissertação (Mestrado em Ensino de Ciências e Matemática) — IFCE, Fortaleza, 2026.<br><br>
+              MISHRA, P.; KOEHLER, M. J. TPACK. <em>Teach. Coll. Rec.</em>, v. 108, n. 6, 2006.<br><br>
+              MOREIRA, J. A. et al. IA na educação. <em>Educ. &amp; Soc.</em>, v. 44, 2023.<br><br>
+              RIBEIRO, L. R.; NAVARRO, E. R.; KALINKE, M. A. IA generativa e ensino de Matemática. <em>Rev. Par. Educ. Mat.</em>, v. 13, 2024.<br><br>
+              SANTOS, A. L.; LIMONI, L.; SOUZA, M. V. IA na educação. <em>Rev. Eletr. Educ.</em>, v. 18, 2024.<br><br>
+              SANTOS, E. F.; SALES, M. R.; OTTONI, T. F. IAG como copiloto pedagógico. <em>Rev. Tecnol. Educ.</em>, v. 15, 2025.<br><br>
+              SHULMAN, L. S. Those who understand. <em>Educ. Res.</em>, v. 15, n. 2, 1986.<br><br>
+              SILVA, B. D.; KAMPFF, A. C. TD na prática docente. <em>Rev. Port. Educ.</em>, v. 36, 2023.<br><br>
+              SILVA JUNIOR, A. S.; QUARTIERI, M. T. IAG e planejamento docente. <em>Acta Sci.</em>, v. 27, 2025.<br><br>
+              UNESCO. <em>Guidance for generative AI in education and research</em>. Paris, 2025.<br><br>
+              WARDAT, Y. et al. ChatGPT and mathematics education. <em>Contemp. Educ. Technol.</em>, v. 15, 2023.<br><br>
+              WU, T. et al. Generative AI in mathematics education. <em>ETR&amp;D</em>, v. 74, 2026.
+            </td>
+          </tr>
+        </table>
+
+        <div style="margin-top:16px;padding-top:8px;border-top:1px solid #cbd5e1;text-align:center;font-size:7pt;color:#94a3b8;">
+          Relatório gerado pelo Dashboard da Pesquisa · Maracanaú/CE · 2026 · Produto Educacional do Mestrado em Ensino de Ciências e Matemática (IFCE)
+        </div>
+      `;
+
+      html2pdf().set({
+        margin: [6, 6, 8, 6],
+        filename: 'Relatorio_Executivo_IAG_2026.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, logging: false },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'], avoid: ['tr', 'img', 'table'] }
+      }).from(wrap).save()
+        .then(() => { btn.innerHTML = original; })
+        .catch(err => { console.error(err); btn.innerHTML = original; });
+    }, 250);
+  }, 100);
+}
+</script>
+</body>
+</html>
