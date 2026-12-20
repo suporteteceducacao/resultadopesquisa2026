@@ -699,7 +699,7 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
               </div>
             </div>
             <div class="figure-body"><div class="relative h-72"><canvas id="toolsChart" role="img"></canvas></div></div>
-            <footer class="figure-source">Fonte: Dados da pesquisa de campo Lima, 2026).</footer>
+            <footer class="figure-source">Fonte: Dados da pesquisa de campo (Lima, 2026).</footer>
           </figure>
         </div>
 
@@ -823,7 +823,9 @@ INTELIGÊNCIA ARTIFICIAL GENERATIVA
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm text-slate-600 dark:text-slate-300">
               <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700"><strong class="text-slate-900 dark:text-white block mb-1.5 tracking-tight">Amostra</strong>20 professores do 9º ano EF, por conveniência (universo 38).</div>
               <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700"><strong class="text-slate-900 dark:text-white block mb-1.5 tracking-tight">Instrumento</strong>Questionário Likert + 2 entrevistas + diário de campo.</div>
-              <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700"><strong class="text-slate-900 dark:text-white block mb-1.5 tracking-tight">Análise</strong>Estatística descritiva + Análise de Conteúdo (Bardin) via IRaMuTeQ.</div>
+              <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-700"><strong class="text-slate-900 dark:text-white block mb-1.5 tracking-tight"><div>
+  <strong>Análise</strong> Estatística descritiva + Análise lexical de Conteúdo via <a href="https://sourceforge.net/projects/iramuteq/" target="_blank" rel="noopener noreferrer">IRaMuTeQ</a>.
+</div>
             </div>
           </section>
         </div>
@@ -1184,7 +1186,7 @@ document.addEventListener('DOMContentLoaded', function () {
   charts.toolsChart = new Chart(document.getElementById('toolsChart'), {
     type: 'bar',
     data: {
-      labels: ['ChatGPT + Gemini','ChatGPT só','ChatGPT + Gemini + DeepSeek'],
+      labels: ['ChatGPT + Gemini','ChatGPT','ChatGPT + Gemini + DeepSeek'],
       datasets: [{
         label: '%',
         data: [45,25,10],
